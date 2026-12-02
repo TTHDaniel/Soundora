@@ -92,7 +92,7 @@ function bestsellingRecordsRender() {
     data.forEach(element => {
         let div = document.createElement("div")
         div.classList = "col";
-        if (element.title == "All Eyez On Me" || element.title == "ICEMAN" || element.title == "good kid, m.A.A.d city (Deluxe Version)" || element.title == "Binary - Single") {
+        if (element.title == "All Eyez On Me" || element.title == "1989" || element.title == "good kid, m.A.A.d city (Deluxe Version)" || element.title == "Binary - Single") {
             // console.log(element)
             div.innerHTML = `
                 <div class="card rounded-0">
