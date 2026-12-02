@@ -134,145 +134,199 @@ if (trendingrecordsElement) {
 
 
 
-
-// const albumsElement = document.getElementById("albums")
-// const searchAlbumElement = document.getElementById("searchAlbum")
+// const albumsElement = document.getElementById("albums");
+// const searchAlbumElement = document.getElementById("searchAlbum");
 
 // if (albumsElement) {
-//     let data = []
-//     let filteredData = []
-//     async function loadAlbums() {
+//     renderAlbums();
+
+//     async function renderAlbums() {
+//         albumsElement.innerHTML = "";
+
 //         try {
-//             const response = await fetch("/Data/albums.json");
-//             data = await response.json();
-//             // console.log(data);
-//             renderAlbums()
+//             const filteredData = await searchForAlbum();
 
-//         } catch (error) {
-//             console.error("Failed to load albums:", error);
-//         }
-//     }
-//     loadAlbums();
+//             if (filteredData.length > 0) {
+//                 filteredData.forEach(element => {
+//                     let div = document.createElement("div");
+//                     div.classList = "col";
 
-
-
-//     //albumok betoltese a megszokott modon foreach-csel, a filteredData-ban azt taroljuk amiben benne van a keresomezoben beirt szoveg, default: semmi tehat minden latszik
-//     function renderAlbums() {
-
-//         albumsElement.innerHTML = ""
-//         filteredData = serachForAlbum()
-
-//         if (filteredData.length > 0) {
-
-
-//             filteredData.forEach(element => {
-//                 let div = document.createElement("div")
-//                 div.classList = "col";
-
-//                 // console.log(element)
-//                 div.innerHTML = `
-            
-//                 <div class="card rounded-0">
-//                 <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}}">
-//                 <div class="card-body">
-//                     <div class="d-flex align-items-center justify-content-between gap-3">
-//                         <div>
-//                             <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
-//                             <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+//                     div.innerHTML = `
+//                     <div class="card rounded-0">
+//                         <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.title}">
+//                         <div class="card-body">
+//                             <div class="d-flex align-items-center justify-content-between gap-3">
+//                                 <div>
+//                                     <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+//                                     <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+//                                 </div>
+//                                 <h4 class="card-text mb-0">${element.price} eur</h4>
+//                                 <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
+//                                     <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+//                                 </button>
 //                             </div>
-//                             <h4 class="card-text mb-0">${element.price} eur</h4>
-//                             <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
-//                             <img src="Assets/Icons/add.png" alt="" width="20" height="20">
-//                         </button>
+//                         </div>
 //                     </div>
-//                 </div>
-//             </div>
-            
-//                 `
-//                 albumsElement.appendChild(div)
-
-//             });
+//                     `;
+//                     albumsElement.appendChild(div);
+//                 });
+//             } 
+//             else {
+//                 albumsElement.innerHTML = `<div class="notfound text-center"><h1>we don't have the album you are searching for. try another one!</h1></div>`;
+//             }
+//         } 
+//         catch (error) {
+//             console.error("Search failed:", error);
 //         }
-//         else {
-//             albumsElement.innerHTML = `<div class="notfound text-center"><h1> we don't have the album you are searching for. try another one!</h1></div>`
-
-//         }
-
 //     }
-
 
 //     searchAlbumElement.addEventListener("input", () => {
 //         renderAlbums();
+//     });
 
-
-//     })
-
-//     function serachForAlbum() {
-        
-//         return fetch("/shop/search")
+//     async function searchForAlbum() {
+//         const query = searchAlbumElement.value;
+//         const response = await fetch(`/shop/search?q=${query}`);
+//         return await response.json();
 //     }
-
-
 // }
+
+
 
 
 
 
 const albumsElement = document.getElementById("albums");
 const searchAlbumElement = document.getElementById("searchAlbum");
+const genreMenu = document.getElementById("genreMenu");
+const sortMenu = document.getElementById("sortMenu");
 
 if (albumsElement) {
-    // Render initial albums by calling renderAlbums() directly
-    renderAlbums();
+    let selectedGenre = "all";
+    let selectedSort = "";
 
-    async function renderAlbums() {
-        albumsElement.innerHTML = "";
-        
+    // genrek betoltese 
+    async function loadGenres() {
         try {
-            // Await the filtered results from the server
-            const filteredData = await searchForAlbum();
+            const response = await fetch("/Data/albums.json");
+            const albums = await response.json();
+            const uniqueGenres = [];
 
-            if (filteredData.length > 0) {
-                filteredData.forEach(element => {
-                    let div = document.createElement("div");
-                    div.classList = "col";
+            //az uniqueGenresbe berakjuk azt ami nincs mar benne (IGY MINDENBOL CSAK EGHY VAN)
+            albums.forEach(album => {
 
-                    div.innerHTML = `
-                    <div class="card rounded-0">
-                        <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.title}">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between gap-3">
-                                <div>
-                                    <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
-                                    <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
-                                </div>
-                                <h4 class="card-text mb-0">${element.price} eur</h4>
-                                <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
-                                    <img src="Assets/Icons/add.png" alt="" width="20" height="20">
-                                </button>
+                if (album.genre && !uniqueGenres.includes(album.genre)) {
+                    uniqueGenres.push(album.genre);
+                }
+            });
+            //letrehozunk egy gombot ami megformazunkxd, majd valuejat, es a nevet(ami megjelnik a wevboldalon) beallitjuk, majd hozzaadjuk a genre listahoz
+            uniqueGenres.forEach(genre => {
+                const btn = document.createElement("button");
+                btn.className = "menu-item";
+                btn.type = "button";
+                btn.value = genre.toLowerCase();
+                btn.dataset.bsValue = genre.toLowerCase();
+                btn.textContent = genre;
+                genreMenu.appendChild(btn);
+            });
+        } catch (error) {
+            console.error("Failed to load genres:", error);
+        }
+    }
+
+    // szerverbol lehuzzuk az adatokat
+
+    //felepitjuk az url elemeit (q = kereses, genre = genre, sort = sort wowxd)
+    //utana szokasos modon rendereljuk csak most asynccel es try catchel
+    async function renderAlbums() {
+        const q = encodeURIComponent(searchAlbumElement ? searchAlbumElement.value : "");
+        const genre = encodeURIComponent(selectedGenre);
+        const sort = encodeURIComponent(selectedSort);
+
+        try {
+            const response = await fetch(`/shop/search?q=${q}&genre=${genre}&sort=${sort}`);
+            const filteredData = await response.json();
+
+            albumsElement.innerHTML = "";
+
+            if (filteredData.length === 0) {
+                albumsElement.innerHTML = `<div class="notfound text-center"><h1>we don't have the album you are searching for. try another one!</h1></div>`;
+                return;
+            }
+
+            filteredData.forEach(element => {
+                const div = document.createElement("div");
+                div.classList = "col";
+                div.innerHTML = `
+                <div class="card rounded-0">
+                    <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.title}">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+                                <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
                             </div>
+                            <h4 class="card-text mb-0">${element.price} eur</h4>
+                            <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
+                                <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+                            </button>
                         </div>
                     </div>
-                    `;
-                    albumsElement.appendChild(div);
-                });
-            } 
-            else {
-                albumsElement.innerHTML = `<div class="notfound text-center"><h1>we don't have the album you are searching for. try another one!</h1></div>`;
-            }
-        } 
-        catch (error) {
+                </div>
+                `;
+                albumsElement.appendChild(div);
+            });
+        } catch (error) {
             console.error("Search failed:", error);
         }
     }
 
-    searchAlbumElement.addEventListener("input", () => {
-        renderAlbums();
+
+
+    searchAlbumElement.addEventListener("input", ()=> {
+        renderAlbums()
+    
     });
 
-    async function searchForAlbum() {
-        const query = searchAlbumElement.value;
-        const response = await fetch(`/shop/search?q=${query}`);
-        return await response.json();
-    }
+
+    if (sortMenu) {
+    sortMenu.addEventListener("click", (e) => {
+        // ignoralja a klikkeket ami nem egy gombon van
+        if (!e.target.classList.contains("menu-item")){
+            return
+        }
+
+       // elmentjuk a kivalasztott sortot
+        selectedSort = e.target.value;
+
+        // a lathato kijelolt elem frissitese
+        const label = document.querySelector('[data-bs-placeholder="sort by..."] .combobox-value');
+        if (label) {
+            label.textContent = e.target.textContent;
+        }
+
+        renderAlbums();
+    }, true);
+}
+//a true kell a vegen valami bootstrap bullshit miatt
+
+//  genre menu ugyanugy megcsinalva
+    if (genreMenu) {
+    genreMenu.addEventListener("click", (e) => {
+        
+        if (!e.target.classList.contains("menu-item")) return;
+        selectedGenre = e.target.value;
+
+
+        const label = document.querySelector('[data-bs-placeholder="genre"] .combobox-value');
+        if (label) {
+            label.textContent = e.target.textContent;
+        }
+        renderAlbums();
+    }, true);
+}
+
+
+    loadGenres();
+    renderAlbums();
 }
