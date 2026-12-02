@@ -280,7 +280,7 @@ body{
 }
 
 .divider-line {
-    flex-grow: 1; /* ures hejre menjen be a vnal */
+    flex-grow: 1; /* ures hejre menjen be a vonal */
     height: 2px;
     background-color: #5c4e4998;
 }
@@ -452,10 +452,6 @@ body{
     transform: rotate(0.3deg);
 }
 
-.about-pre-footer{
-    font-family: "IBM Plex Mono", monospace;                                                                                
-}
-
 .about-pre-fooret-button{
     text-transform: uppercase;
     text-decoration: none;
@@ -480,6 +476,101 @@ body{
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+.footer {        /* itt kezdodik a footer css-je*/
+
+    width: 100%;
+    max-width: none;
+    max-height: min(80vh, 32rem);
+    margin: 0;
+    padding: 1.5rem clamp(1rem, 5vw, 4rem);
+    border: 0;
+    border-top: 3px solid #af5030;
+    color: #f7f3eb;
+    background: #171717;
+    box-shadow: 0 -0.75rem 2rem rgb(0 0 0 / 30%);
+    border-radius: 0;
+    font-family: "Quantico", sans-serif !important;
+    text-align: center;
+
+
+
+    
+    
+    /* padding: 3rem 1.5rem; */
+    
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.footer-logo {
+    width: 130px;
+}
+.footer-logo path {
+    fill: #ffff;
+}
+
+.footer-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.footer-nav a {
+    color: #ffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+.footer-nav a:hover {
+    opacity: 0.8;
+}
+
+.footer-social ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-social a {
+    color: #ffff;
+    transition: opacity 0.2s;
+}
+.footer-social a:hover {
+    opacity: 0.8;
+}
+.footer-social svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.footer-copyright {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+}
 
 
 
