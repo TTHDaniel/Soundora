@@ -65,15 +65,61 @@ const server = http.createServer((request, response) => {
         return;
     }
 
-    if (request.method === "GET" && url.pathname === "/albumsraw") {
-
-        response.writeHead(200, { "Content-Type": "applications/json; charset=utf-8" });
-
-        console.log(albumsjson)
-        response.end(JSON.stringify(albumsjson));
+    if (request.method === "GET" && url.pathname === "/about") {
+        fs.readFile(path.join(rootDir, "about.html"), (error, content) => {
+            if (error) {
+                response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+                response.end("Cannot find the about.html file.");
+                return;
+            }
+            response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+            response.end(content);
+        });
         return;
-
     }
+
+     if (request.method === "GET" && url.pathname === "/shop") {
+        fs.readFile(path.join(rootDir, "shop.html"), (error, content) => {
+            if (error) {
+                response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+                response.end("Cannot find the shop.html file.");
+                return;
+            }
+            response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+            response.end(content);
+        });
+        return;
+    }
+
+
+     if (request.method === "GET" && url.pathname === "/contact") {
+        fs.readFile(path.join(rootDir, "contact.html"), (error, content) => {
+            if (error) {
+                response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+                response.end("Cannot find the contact.html file.");
+                return;
+            }
+            response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+            response.end(content);
+        });
+        return;
+    }
+
+
+
+
+
+
+    //Nem jo! Ignore!!!!!!
+    // if (request.method === "GET" && url.pathname === "/albumsraw") {
+
+    //     response.writeHead(200, { "Content-Type": "applications/json; charset=utf-8" });
+
+    //     console.log(albumsjson)
+    //     response.end(JSON.stringify(albumsjson));
+    //     return;
+
+    // }
 
 
 
