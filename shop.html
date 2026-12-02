@@ -23,13 +23,13 @@
                 <div class="drawer-body mb-2 md:mb-0">
                     <ul class="nav navbar-nav w-100 d-flex">
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="\">Home</a>
+                            <a class="nav-link" href="\">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="shop">Shop</a>
+                            <a class="nav-link active" aria-current="page" href="shop">Shop</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" href="about">About</a>
+                            <a class="nav-link" href="about">About</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="contact">Contact</a>
@@ -68,10 +68,10 @@
 
     <!-- kereso bullshuit -->
 
-    <div class="shop-shearch">
+    <div class="shop-search">
         <div class="d-flex flex-wrap gap-3">
             <div>
-                <input type="text" class="form-control filtersFormat" autocomplete="off" data-bs-placement="search"
+                <input type="text" id="searchAlbum" class="form-control filtersFormat" autocomplete="off" data-bs-placement="search"
                     placeholder="search">
             </div>
             <div class="form-field">
@@ -86,10 +86,11 @@
                     </svg>
                 </button>
                 <div class="menu">
-                    <button class="menu-item" type="button" data-bs-value="1">price</button>
-                    <button class="menu-item" type="button" data-bs-value="2">release date</button>
-                    <button class="menu-item" type="button" data-bs-value="2">track count</button>
-                    <button class="menu-item" type="button" data-bs-value="2">alphabetically</button>
+                    <button class="menu-item" value="price-asc" type="button" data-bs-value="1">price ascending</button>
+                    <button class="menu-item" value="price-desc" type="button" data-bs-value="2">price descending</button>
+                    <button class="menu-item" value="release" type="button" data-bs-value="3">release date</button>
+                    <button class="menu-item" value="trackcount" type="button" data-bs-value="4">track count</button>
+                    <button class="menu-item" value="alphabetically" type="button" data-bs-value="5">alphabetically</button>
                 </div>
             </div>
             <div>
@@ -105,7 +106,7 @@
                         </svg>
                     </button>
                     <div class="menu">
-                        <button class="menu-item" type="button" data-bs-value="1">asd</button>
+                        <button class="menu-item" value="all" type="button" data-bs-value="1">all</button>
                         <!-- ide kell majd belerakni a szarokat jsbol -->
                     </div>
                 </div>
@@ -120,6 +121,14 @@
         <h2 class="section-title">> SEARCH RESULTS</h2>
         <span class="divider-line" aria-hidden="true"></span>
     </div>
+    <div id="albums" class="row row-cols-1 md:row-cols-4 g-4 cards-holder-homepage" >
+
+
+
+
+        
+    </div>
+
 
 
     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
