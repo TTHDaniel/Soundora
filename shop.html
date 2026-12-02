@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>soundora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- navbar -->
+    <nav class="navbar md:navbar-expand bg-1 sticky-top">
+        <div class="container-fluid">
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
+                aria-controls="navbarDrawer" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                <div class="drawer-body mb-2 md:mb-0">
+                    <ul class="nav navbar-nav w-100 d-flex">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="\">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="shop">Shop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact">Contact</a>
+                        </li>
+                        <form class="hstack" role="search">
+                            <input class="form-control navbarSearch" type="search" placeholder="search"
+                                aria-label="Search" />
+                        </form>
+                        <li class="ms-auto d-flex align-items-center">
+                            <a href="#">
+                                <img src="Assets/Icons/cart.png" class="cart-icon">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+
+    <h1 class="title-about">Vinyl Records</h1>
+
+    <br><br><br>
+
+    <!-- trending records title
+    <div class="section-header">
+        <h2 class="section-title">> THE STORY BEHIND SOUNDORA</h2>
+        <span class="divider-line" aria-hidden="true"></span>
+    </div>
+
+    <br> -->
+
+    <!-- <div class="about-p-holder">
+        <p class="about-p">soundora started with a simple love for music and that special feeling you get from vinyl
+            records.</p>
+    </div> -->
+
+    <!-- kereso bullshuit -->
+
+    <div class="shop-shearch">
+        <div class="d-flex flex-wrap gap-3">
+            <div>
+                <input type="text" class="form-control filtersFormat" autocomplete="off" data-bs-placement="search"
+                    placeholder="search">
+            </div>
+            <div class="form-field">
+                <button class="form-control combobox-toggle filtersFormat" type="button" data-bs-toggle="combobox"
+                    data-bs-name="option" data-bs-placeholder="sort by...">
+                    <span class="combobox-value">sort by...</span>
+                    <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                            fill="currentcolor" />
+                    </svg>
+                </button>
+                <div class="menu">
+                    <button class="menu-item" type="button" data-bs-value="1">price</button>
+                    <button class="menu-item" type="button" data-bs-value="2">release date</button>
+                    <button class="menu-item" type="button" data-bs-value="2">track count</button>
+                    <button class="menu-item" type="button" data-bs-value="2">alphabetically</button>
+                </div>
+            </div>
+            <div>
+                <div class="form-field">
+                    <button class="form-control combobox-toggle filtersFormat" type="button" data-bs-toggle="combobox"
+                        data-bs-name="option" data-bs-placeholder="genre">
+                        <span class="combobox-value">genre</span>
+                        <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                                fill="currentcolor" />
+                        </svg>
+                    </button>
+                    <div class="menu">
+                        <button class="menu-item" type="button" data-bs-value="1">asd</button>
+                        <!-- ide kell majd belerakni a szarokat jsbol -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br><br>
+
+        <!-- trending records title -->
+    <div class="section-header">
+        <h2 class="section-title">> SEARCH RESULTS</h2>
+        <span class="divider-line" aria-hidden="true"></span>
+    </div>
+
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+    <script src="Javascript/script.js"></script>
+    <script src="Javascript/cookiemanager.js"></script>
+</body>
+
+</html>

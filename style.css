@@ -27,6 +27,33 @@ body{
     color: aliceblue;
 }    
 
+.shop-shearch{
+    width: 50%;
+    margin: auto;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.507);
+    padding: 0.5rem;
+
+}
+
+.filtersFormat{
+    background-color: rgb(36, 39, 44);
+    border-radius: 0;
+    font-family: "Quantico", sans-serif;
+    border-color: #5c4e49;
+    animation: search-arrive 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.filtersFormat:active, .filtersFormat:focus{
+    background-color: rgb(36, 39, 44);
+    outline: none !important;
+    box-shadow: none;
+    color: aliceblue;
+    border-radius: 0;
+    font-family: "Quantico", sans-serif;
+    border-color: #af5030;
+}
+
 #cookieModal {
     position: fixed;
     inset: auto 0 0;
