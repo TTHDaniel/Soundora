@@ -135,101 +135,144 @@ if (trendingrecordsElement) {
 
 
 
-const albumsElement = document.getElementById("albums")
-const searchAlbumElement = document.getElementById("searchAlbum")
+// const albumsElement = document.getElementById("albums")
+// const searchAlbumElement = document.getElementById("searchAlbum")
+
+// if (albumsElement) {
+//     let data = []
+//     let filteredData = []
+//     async function loadAlbums() {
+//         try {
+//             const response = await fetch("/Data/albums.json");
+//             data = await response.json();
+//             // console.log(data);
+//             renderAlbums()
+
+//         } catch (error) {
+//             console.error("Failed to load albums:", error);
+//         }
+//     }
+//     loadAlbums();
+
+
+
+//     //albumok betoltese a megszokott modon foreach-csel, a filteredData-ban azt taroljuk amiben benne van a keresomezoben beirt szoveg, default: semmi tehat minden latszik
+//     function renderAlbums() {
+
+//         albumsElement.innerHTML = ""
+//         filteredData = serachForAlbum()
+
+//         if (filteredData.length > 0) {
+
+
+//             filteredData.forEach(element => {
+//                 let div = document.createElement("div")
+//                 div.classList = "col";
+
+//                 // console.log(element)
+//                 div.innerHTML = `
+            
+//                 <div class="card rounded-0">
+//                 <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}}">
+//                 <div class="card-body">
+//                     <div class="d-flex align-items-center justify-content-between gap-3">
+//                         <div>
+//                             <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+//                             <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+//                             </div>
+//                             <h4 class="card-text mb-0">${element.price} eur</h4>
+//                             <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
+//                             <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+//                         </button>
+//                     </div>
+//                 </div>
+//             </div>
+            
+//                 `
+//                 albumsElement.appendChild(div)
+
+//             });
+//         }
+//         else {
+//             albumsElement.innerHTML = `<div class="notfound text-center"><h1> we don't have the album you are searching for. try another one!</h1></div>`
+
+//         }
+
+//     }
+
+
+//     searchAlbumElement.addEventListener("input", () => {
+//         renderAlbums();
+
+
+//     })
+
+//     function serachForAlbum() {
+        
+//         return fetch("/shop/search")
+//     }
+
+
+// }
+
+
+
+
+const albumsElement = document.getElementById("albums");
+const searchAlbumElement = document.getElementById("searchAlbum");
 
 if (albumsElement) {
-    let data = []
-    let filteredData = []
-    async function loadAlbums() {
+    // Render initial albums by calling renderAlbums() directly
+    renderAlbums();
+
+    async function renderAlbums() {
+        albumsElement.innerHTML = "";
+        
         try {
-            const response = await fetch("/Data/albums.json");
-            data = await response.json();
-            // console.log(data);
-            renderAlbums()
+            // Await the filtered results from the server
+            const filteredData = await searchForAlbum();
 
-        } catch (error) {
-            console.error("Failed to load albums:", error);
-        }
-    }
-    loadAlbums();
+            if (filteredData.length > 0) {
+                filteredData.forEach(element => {
+                    let div = document.createElement("div");
+                    div.classList = "col";
 
-    function renderAlbums() {
-
-        albumsElement.innerHTML = ""
-        filteredData = serachForAlbum()
-
-        if (filteredData.length > 0) {
-
-
-            filteredData.forEach(element => {
-                let div = document.createElement("div")
-                div.classList = "col";
-
-                // console.log(element)
-                div.innerHTML = `
-            
-                <div class="card rounded-0">
-                <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}}">
-                <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between gap-3">
-                        <div>
-                            <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
-                            <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                    div.innerHTML = `
+                    <div class="card rounded-0">
+                        <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.title}">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+                                    <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                                </div>
+                                <h4 class="card-text mb-0">${element.price} eur</h4>
+                                <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
+                                    <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+                                </button>
                             </div>
-                            <h4 class="card-text mb-0">${element.price} eur</h4>
-                            <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
-                            <img src="Assets/Icons/add.png" alt="" width="20" height="20">
-                        </button>
+                        </div>
                     </div>
-                </div>
-            </div>
-            
-                `
-                albumsElement.appendChild(div)
-
-            });
+                    `;
+                    albumsElement.appendChild(div);
+                });
+            } 
+            else {
+                albumsElement.innerHTML = `<div class="notfound text-center"><h1>we don't have the album you are searching for. try another one!</h1></div>`;
+            }
+        } 
+        catch (error) {
+            console.error("Search failed:", error);
         }
-        else {
-            albumsElement.innerHTML = `<div class="notfound text-center"><h1> we don't have the album you are searching for. try another one!</h1></div>`
-
-        }
-
     }
-
 
     searchAlbumElement.addEventListener("input", () => {
         renderAlbums();
+    });
 
-
-    })
-
-    function serachForAlbum() {
-        let typed = searchAlbumElement.value.toLowerCase().trim()
-        console.log(data.filter(x => x.title.includes(typed)))
-
-        return data.filter(x => x.title.toLowerCase().includes(typed))
+    async function searchForAlbum() {
+        const query = searchAlbumElement.value;
+        const response = await fetch(`/shop/search?q=${query}`);
+        return await response.json();
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
-

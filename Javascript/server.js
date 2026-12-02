@@ -32,7 +32,7 @@ const server = http.createServer((request, response) => {
         "/Assets/T_heroFINAL.webp": { file: "Assets/T_heroFINAL.webp", contentType: "image/webp; charset=utf-8" },
 
 
-        
+
     };
 
     const staticFile = staticFiles[url.pathname];
@@ -78,7 +78,7 @@ const server = http.createServer((request, response) => {
         return;
     }
 
-     if (request.method === "GET" && url.pathname === "/shop") {
+    if (request.method === "GET" && url.pathname === "/shop") {
         fs.readFile(path.join(rootDir, "shop.html"), (error, content) => {
             if (error) {
                 response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
@@ -92,7 +92,7 @@ const server = http.createServer((request, response) => {
     }
 
 
-     if (request.method === "GET" && url.pathname === "/contact") {
+    if (request.method === "GET" && url.pathname === "/contact") {
         fs.readFile(path.join(rootDir, "contact.html"), (error, content) => {
             if (error) {
                 response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
@@ -105,6 +105,17 @@ const server = http.createServer((request, response) => {
         return;
     }
 
+
+
+
+    if (request.method === "GET" && url.pathname === "/shop/search") {
+
+        const typed = (url.searchParams.get("q") || "").toLowerCase().trim();
+        const results = albumsjson.filter(x => x.title.toLowerCase().includes(typed) || x.artist.toLowerCase().includes(typed));
+        response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        response.end(JSON.stringify(results));
+        return;
+    }
 
 
 
