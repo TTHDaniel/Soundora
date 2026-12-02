@@ -110,13 +110,47 @@ const server = http.createServer((request, response) => {
 
     if (request.method === "GET" && url.pathname === "/shop/search") {
 
-        const typed = (url.searchParams.get("q") || "").toLowerCase().trim();
-        const results = albumsjson.filter(x => x.title.toLowerCase().includes(typed) || x.artist.toLowerCase().includes(typed));
-        response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-        response.end(JSON.stringify(results));
-        return;
+        // az urlbol kiszedjuk az adatokat, ami a get()ben van az az =-jel utani erteket adja vissza pl: fasz?q=geci&genre=penisz&sort=utalomaciganyokat mert ugyebar igy epitjuk fel az urlt a script.js-ben
+        // url.searchParams.get("q") == geci  ha nincsen utana semmi akkor uresen hagyja
+    const q = (url.searchParams.get("q") || "").toLowerCase().trim();
+    const genre = (url.searchParams.get("genre") || "all").toLowerCase();
+    const sort = url.searchParams.get("sort") || "";
+
+
+
+    //egyszeru filtereles: ha a cimeben vagy az artist neveben benne van akkor azt adja vissza
+    let results = albumsjson.filter(album => {
+    const title = album.title.toLowerCase();
+    const artist = album.artist.toLowerCase();
+    //bool ertek a matchtext, akkor true ha valamelyik igaz
+    const matchText = title.includes(q) || artist.includes(q);
+
+    let matchGenre = false;
+    if (genre === "all") {
+        matchGenre = true;
+    } 
+    else if (album.genre.toLowerCase() === genre) {
+        matchGenre = true;
     }
 
+    // akkor legyen benne az album a resultsvba amikor mindekott matcheles igaz
+    return matchText && matchGenre;
+});
+
+
+    //itt a sortolast nezzuk meg
+    if (sort === "price-asc") results.sort((a, b) => a.price - b.price);
+    if (sort === "price-desc") results.sort((a, b) => b.price - a.price);
+
+    //itt a localecompare megcsinalja azt a +1 -1 0 dolgokat amit oran csinaltunk
+    if (sort === "alphabetically") results.sort((a, b) => a.title.localeCompare(b.title));
+    if (sort === "trackcount") results.sort((a, b) => b.trackCount - a.trackCount);
+    if (sort === "release") results.sort((a, b) => new Date(b.releaseDate) - new Date(a.releaseDate));
+
+    response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    response.end(JSON.stringify(results));
+    return;
+}
 
 
 
