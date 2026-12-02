@@ -24,6 +24,7 @@ const server = http.createServer((request, response) => {
     const staticFiles = {
         "/style.css": { file: "style.css", contentType: "text/css; charset=utf-8" },
         "/Javascript/script.js": { file: "Javascript/script.js", contentType: "text/javascript; charset=utf-8" },
+        "/Javascript/cookiemanager.js": { file: "Javascript/cookiemanager.js", contentType: "text/javascript; charset=utf-8" },
         "/Data/albums.json": { file: "Data/albums.json", contentType: "application/json; charset=utf-8" },
 
         "/Assets/Icons/add.png": { file: "Assets/Icons/add.png", contentType: "image/png; charset=utf-8" },
