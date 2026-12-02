@@ -1,7 +1,7 @@
 const cookieModal = document.getElementById('cookieModal');
 var areCookiesAccepted;
 
-// if areCookiesAccepted exist get it, if not create it with default value false
+// if areCookiesAccepted exists, gets it, if not create it with default value false
 function checkForCookieLocalStorage() {
 
     if (localStorage.getItem("areCookiesAccepted") !== null) {
