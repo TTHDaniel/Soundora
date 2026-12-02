@@ -173,7 +173,8 @@ body{
     text-shadow: 6px 6px 0px rgba(0,0,0,1);
     padding: 1rem;
     padding-bottom: 0.5rem;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(0, 0, 0, 0.2);
+    font-family: "IBM Plex Mono", monospace;
 }
 
 .title{
@@ -376,268 +377,107 @@ body{
     transform: scale(1.04);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+.about-card-text{
+    font-size: 2rem;
+    font-family: "Doto", sans-serif;
+    color: aliceblue;
+}
+
+.about-card-text-sub{
+    font-size: 1rem;
+    font-family: "IBM Plex Mono", monospace;
+    color: rgba(240, 248, 255, 0.76);
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+.contains-inline .card {
+    border-radius: 0 !important;
+}
+
+.about-cards .card{
+    overflow: hidden !important;
+    /* box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2) !important; */
+    box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.2);
+    transition: all 250ms ease !important;
+    background-color: #181818 !important;
+}
+
+.about-cards .card:hover{
+    overflow: hidden !important;
+    /* box-shadow: 0 12px 24px #af5030 !important; */
+    box-shadow: 0 10px 0rem -2px #af5030;
+    transition: all 250ms ease !important;
+    background-color: #181818 !important;
+}
+
+
+/* kartyan belul az about-card-text szinet valtoztatni */
+.about-cards .card .about-card-text{
+    font-size: 2rem;
+    font-family: "Doto", sans-serif;
+    color: aliceblue;
+    transition: all 250ms ease !important;
+}
+
+.about-cards .card:hover .about-card-text{
+    font-size: 2rem;
+    font-family: "Doto", sans-serif;
+    color: #a77969;
+    transition: all 250ms ease !important;
+}
+
+.about-cards .card hr{
+    width: 70% !important;
+    transition: all 250ms ease !important;
+}
+
+.about-cards .card:hover hr{
+    width: 100% !important;
+    transition: all 250ms ease !important;
+}
+
+.about-pre-footer{
+    font-family: "IBM Plex Mono", monospace;
+    text-shadow: 2px 4px 3px rgba(0,0,0,0.3);
+    text-transform: lowercase;
+    font-weight: 200;
+    font-size: 1.4rem;
+    color: aliceblue;
+    background: radial-gradient(circle,rgb(163, 94, 67) 0%, rgb(95, 60, 48) 100%);
+    background-attachment: fixed;
+    width: 70%;
+    margin: auto;
+    text-align: center;
+    transform: rotate(0.3deg);
+}
+
+.about-pre-footer{
+    font-family: "IBM Plex Mono", monospace;                                                                                
+}
+
+.about-pre-fooret-button{
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #5c4e49;
+    padding: 0.6rem;
+    background-color: #171717cc;
+    font-family: "Quantico", sans-serif;
+    transition: all 0.25s;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+.about-pre-fooret-button:hover{
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #925c49;
+    padding: 0.6rem;
+    background-color: #171717;
+    font-family: "Quantico", sans-serif;
+    transition: all 0.25s;
+    letter-spacing: 4px;
+}
 
 
 
