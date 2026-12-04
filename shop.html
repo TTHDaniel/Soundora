@@ -69,9 +69,9 @@
     <!-- kereso bullshuit -->
 
     <div class="shop-search">
-        <div class="d-flex flex-wrap gap-3">
-            <div>
-                <input type="text" id="searchAlbum" class="form-control filtersFormat" autocomplete="off" data-bs-placement="search"
+        <div class="d-flex flex-wrap gap-5 justify-content-center">
+            <div class="flex-grow-1">
+                <input type="text" id="searchAlbum" class="form-control filtersFormat w-100" autocomplete="off"
                     placeholder="search">
             </div>
             <div class="form-field">
@@ -85,12 +85,14 @@
                             fill="currentcolor" />
                     </svg>
                 </button>
-                <div class="menu">
+                <div class="menu" id="sortMenu">
                     <button class="menu-item" value="price-asc" type="button" data-bs-value="1">price ascending</button>
-                    <button class="menu-item" value="price-desc" type="button" data-bs-value="2">price descending</button>
+                    <button class="menu-item" value="price-desc" type="button" data-bs-value="2">price
+                        descending</button>
                     <button class="menu-item" value="release" type="button" data-bs-value="3">release date</button>
                     <button class="menu-item" value="trackcount" type="button" data-bs-value="4">track count</button>
-                    <button class="menu-item" value="alphabetically" type="button" data-bs-value="5">alphabetically</button>
+                    <button class="menu-item" value="alphabetically" type="button"
+                        data-bs-value="5">alphabetically</button>
                 </div>
             </div>
             <div>
@@ -105,9 +107,9 @@
                                 fill="currentcolor" />
                         </svg>
                     </button>
-                    <div class="menu">
+                    <div class="menu" id="genreMenu">
                         <button class="menu-item" value="all" type="button" data-bs-value="1">all</button>
-                        <!-- ide kell majd belerakni a szarokat jsbol -->
+                        <!-- ide k  ell majd belerakni a szarokat jsbol -->
                     </div>
                 </div>
             </div>
@@ -116,20 +118,18 @@
 
     <br><br><br>
 
-        <!-- trending records title -->
+    <!-- trending records title -->
     <div class="section-header">
         <h2 class="section-title">> SEARCH RESULTS</h2>
         <span class="divider-line" aria-hidden="true"></span>
     </div>
-    <div id="albums" class="row row-cols-1 md:row-cols-4 g-4 cards-holder-homepage" >
+    <div id="albums" class="row row-cols-1 md:row-cols-4 g-4 cards-holder-homepage">
 
 
 
 
-        
+
     </div>
-
-
 
     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 

@@ -27,7 +27,56 @@ body{
     color: aliceblue;
 }    
 
-.shop-shearch{
+/* Bootstrap dropdown menu */
+.menu{
+    background-color: #171717;
+    border: 1px solid #454545;
+    border-radius: 0;
+    font-family: "Quantico", sans-serif;
+}
+
+.menu-item {
+    background-color: #171717;
+    border: none;
+    border-radius: 0;
+    padding: 0.25rem;
+    color: rgba(240, 248, 255, 0.459) !important;
+    font-family: "Quantico", sans-serif;
+    transition: all 0.25s;
+}
+
+
+.menu-item:hover{
+    background-color: #171717;
+    border: none;
+    border-radius: 0;
+    padding: 0.25rem;
+    color: rgb(240, 248, 255) !important;
+    font-family: "Quantico", sans-serif;
+    transition: all 0.25s;
+    background: #af5030;
+}
+
+/* Dropdown options */
+.about-pre-fooret-button:hover .dropdown-item {
+    color: #bcbcbc;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.sale-ad-bar{
+    font-family: "Quantico", sans-serif;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+    font-size: 1.2rem;
+    /* border-top: 3px solid #171717;
+    border-bottom: 3px solid #171717; */
+    color: #f7f3eb;
+    background: #af5030;
+    margin-bottom: -1rem;
+    text-align: center;
+}
+
+.shop-search{
     width: 50%;
     margin: auto;
     text-align: center;
@@ -42,6 +91,7 @@ body{
     font-family: "Quantico", sans-serif;
     border-color: #5c4e49;
     animation: search-arrive 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    color: rgba(240, 248, 255, 0.85);
 }
 
 .filtersFormat:active, .filtersFormat:focus{
@@ -126,6 +176,7 @@ body{
     font-family: "Quantico", sans-serif;
     border-color: #5c4e49;
     animation: search-arrive 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    color: rgba(240, 248, 255, 0.658);
 }    
 
 .navbarSearch:focus,.navbarSearch:active {
@@ -147,6 +198,8 @@ body{
     transition: all 0.25s ease !important;
     border-color: #5c4e49;
     outline: none !important;
+    background-color: rgba(31, 31, 31, 0.39);
+    color: aliceblue;
 }
 
 .btn:active, .btn:hover {
@@ -156,6 +209,8 @@ body{
     transition: all 0.25s ease !important;
     border-color: #af5030;
     outline: none !important;
+    background-color: rgba(0, 0, 0, 0.39);
+    color: aliceblue;
 }
 
 .about-p{
@@ -364,11 +419,16 @@ body{
     transform: scale(1.1);
 }
 
+.card-body{
+    border-color: #535151;
+}
+
 .cards-holder-homepage .card {
     overflow: hidden;
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
     transition: all 250ms ease;
     background-color: #181818;
+    border-color: #535151;
 }
 
 .cards-holder-homepage .card:hover {
@@ -409,6 +469,7 @@ body{
     box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.2);
     transition: all 250ms ease !important;
     background-color: #181818 !important;
+    border-color: #535151;
 }
 
 .about-cards .card:hover{
@@ -463,7 +524,7 @@ body{
 .about-pre-fooret-button{
     text-transform: uppercase;
     text-decoration: none;
-    color: #5c4e49;
+    color: #a3705d;
     padding: 0.6rem;
     background-color: #171717cc;
     font-family: "Quantico", sans-serif;
@@ -475,7 +536,7 @@ body{
 .about-pre-fooret-button:hover{
     text-transform: uppercase;
     text-decoration: none;
-    color: #925c49;
+    color: #6b493d;
     padding: 0.6rem;
     background-color: #171717;
     font-family: "Quantico", sans-serif;
