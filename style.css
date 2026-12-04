@@ -27,6 +27,18 @@ body{
     color: aliceblue;
 }    
 
+.sale-ad-bar{
+    font-family: "Quantico", sans-serif;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+    font-size: 1.2rem;
+    /* border-top: 3px solid #171717;
+    border-bottom: 3px solid #171717; */
+    color: #f7f3eb;
+    background: #af5030;
+    margin-bottom: -1rem;
+    text-align: center;
+}
+
 .shop-shearch{
     width: 50%;
     margin: auto;
