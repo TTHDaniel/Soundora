@@ -35,6 +35,18 @@ body{
     font-family: "Quantico", sans-serif;
 }
 
+.footer-social ul:first-of-type {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+.footer-pay-img{
+    height: 3rem;
+}
+
 .menu-item {
     background-color: #171717;
     border: none;
