@@ -289,7 +289,7 @@ if (albumsElement) {
     });
 
 
-    if (sortMenu) {
+   
     sortMenu.addEventListener("click", (e) => {
         // ignoralja a klikkeket ami nem egy gombon van
         if (!e.target.classList.contains("menu-item")){
@@ -307,11 +307,11 @@ if (albumsElement) {
 
         renderAlbums();
     }, true);
-}
+
 //a true kell a vegen valami bootstrap bullshit miatt
 
 //  genre menu ugyanugy megcsinalva
-    if (genreMenu) {
+    
     genreMenu.addEventListener("click", (e) => {
         
         if (!e.target.classList.contains("menu-item")) return;
@@ -324,7 +324,7 @@ if (albumsElement) {
         }
         renderAlbums();
     }, true);
-}
+ 
 
 
     loadGenres();
