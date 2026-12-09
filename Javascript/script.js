@@ -102,7 +102,6 @@ async function loadAlbums() {
 loadAlbums();
 
 
-
 //Trending recordok megjelenítése szokásos módszerrel. 
 
 //Ha a title vagy artist nev hosszabb mint a megadott karakter(25,35) akkor ...-ot rak a végére
@@ -160,13 +159,6 @@ function bestsellingRecordsRender() {
         }
     });
 }
-
-
-
-
-
-
-
 
 const albumsElement = document.getElementById("albums");
 const genreMenu = document.getElementById("genreMenu");
@@ -314,30 +306,19 @@ if (albumsElement) {
 
 //carthoz addolas, onclickel van meghivva a gombon annak az albumnak az idjevel, a termek id-jet adja hozza es a quantity-t amit itt hozunk letre( ha nem volt eddig akkor 1, ha mar volt akkor minen click eggyel noveli)
 function AddToCart(productId) {
-
     const exist = cart.find(a => a.id == productId);
     const product = data.find(a => a.id == productId);
     console.log(exist)
     if (exist) {
-
         exist.quantity += 1
         localStorage.setItem("cart", JSON.stringify(cart))
-
     }
     else {
-
         const productToCart = { id: productId, quantity: 1 };
         cart = [...cart, productToCart];
         localStorage.setItem("cart", JSON.stringify(cart))
-
     }
 }
-
-
-
-
-
-
 
 //cart
 //cart renderelese a szokasos modon
@@ -360,21 +341,35 @@ function renderCart() {
         // console.log(element)
         div.innerHTML = `
             <div class="card rounded-0" onclick="fullAlbumDescriptionRedirect(${element.id})">
-            <img src="${fullElement.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${fullElement.artworkUrl}">
-            <div class="card-body">
-                <div class="d-flex align-items-center gap-3">
-                    <div>
-                        <h4 class="card-title">${fullElement.title.length > 20 ? fullElement.title.slice(0, 20) + '...' : fullElement.title}</h4>
-                        <p class="card-text mb-0">${fullElement.artist.length > 35 ? fullElement.artist.slice(0, 35) + '...' : fullElement.artist}</p>
-                    </div>
-                    <div class="CARTQNRIGHT">
-                    <button class="btn btn-primary" onClick='event.stopPropagation(); changeQuantity(${element.id},-1)'>-</button>       
-                     ${element.quantity}   
-                    <button class="btn btn-primary" onClick='event.stopPropagation(); changeQuantity(${element.id},1)'>+</button>
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+
+                        <img src="${fullElement.artworkUrl}"
+                            class="cart-cardimg rounded-0"
+                            alt="${fullElement.title}">
+
+
+                        <div>
+                            <h4 class="card-title">
+                                ${fullElement.title.length > 20 ? fullElement.title.slice(0, 20) + '...' : fullElement.title}
+                            </h4>
+
+                            <p class="card-text mb-0">
+                                ${fullElement.artist.length > 35 ? fullElement.artist.slice(0, 35) + '...' : fullElement.artist}
+                            </p>
+                        </div>
+
+                        <div class="CARTQNRIGHT ms-auto">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},-1)">-</button>
+                            ${element.quantity}
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},1)">+</button>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},-1)">Remove from cart</button>
+
+                        </div>
+
                     </div>
                 </div>
             </div>
-        </div>
             `
         cartElement.appendChild(div)
 
