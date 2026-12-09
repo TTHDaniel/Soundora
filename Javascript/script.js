@@ -9,7 +9,6 @@ const phrases = [
     "search for your next adventure"
 ];
 
-
 let phraseIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
@@ -329,4 +328,15 @@ if (albumsElement) {
 
     loadGenres();
     renderAlbums();
+}
+
+// DATUM FORMAZAS :)))
+function formatDate(dateString) {
+    const date = new Date(dateString);
+
+    return new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(date);
 }
