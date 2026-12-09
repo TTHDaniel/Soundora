@@ -28,7 +28,18 @@ body{
 }    
 
 
-
+.tracklist{
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    text-transform: uppercase;
+    font-size: normaL;
+    margin-top: -0.5rem;
+    text-indent: 1rem;
+    color: aliceblue;
+    margin-left: 2rem;
+    margin-top: 0.5rem;
+}
 
 .productDataList{
     width: 90%;
