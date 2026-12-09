@@ -1,4 +1,4 @@
-// searchbar animacio loop
+
 const searchBar = document.querySelector('input[type="search"]');
 const phrases = [
     "search for anything",
@@ -14,14 +14,14 @@ let charIndex = 0;
 let isDeleting = false;
 
 function typeWriter() {
-    const currentPhrase = phrases[phraseIndex]; //jelenleg kivalasztott mondat
+    const currentPhrase = phrases[phraseIndex]; // jelenleg kivalasztott mondat
 
-    searchBar.placeholder = currentPhrase.substring(0, charIndex); // feldarabolja a mondatto
+    searchBar.placeholder = currentPhrase.substring(0, charIndex); // feldarabolja a mondatot
     if (!isDeleting && charIndex < currentPhrase.length) { // nem torol semmit ES meg nem vegzett
         charIndex++;
         setTimeout(typeWriter, 80); // ujra meghivja magat delayel + egy karakterrel tobbel
     }
-    else if (isDeleting && charIndex > 0) { // ugyanaz csak kitotr
+    else if (isDeleting && charIndex > 0) { // ugyanaz csak kitorol
         charIndex--;
         setTimeout(typeWriter, 40);
     }
@@ -35,43 +35,68 @@ function typeWriter() {
         setTimeout(typeWriter, 800); // delay aztan mehet ujra az egesz folyamat
     }
 }
-typeWriter();
 
+if (searchBar) {
+    typeWriter();
 
-
-
-
-
-
-
-//cart definialasa publikusan
-let cart = []
-if (JSON.parse(localStorage.getItem("cart")) == null) {
-    cart = []
+    // Enter lenyomasakor atiranyit a shop oldalra a keresesi kifejezessel
+    searchBar.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            const query = encodeURIComponent(searchBar.value.trim());
+            if (query) {
+                window.location.href = `shop?q=${query}`;
+            } else {
+                window.location.href = `shop`;
+            }
+        }
+    });
 }
-else {
-    cart = JSON.parse(localStorage.getItem("cart"))
+
+
+
+// 2. CART DEFINIALASA PUBLIKUSAN
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function AddToCart(productId) {
+    const exist = cart.find(a => a.id == productId);
+    console.log(exist);
+
+    if (exist) {
+        exist.quantity += 1;
+    } else {
+        const productToCart = { id: productId, quantity: 1 };
+        cart = [...cart, productToCart];
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
 }
-//index.html oldal resze 
 
 
-const trendingrecordsElement = document.getElementById("trendingrecords")
-const bestsellingrecordsElement = document.getElementById("bestsellingrecords")
 
+// 3. ALBUMOK BETOLTESE (INDEX & CART)
 
-// Albumok betoltese a data valtozoba, a /Data/albums.json-bol async funkcio hasznalataval
-let data = []
+const trendingrecordsElement = document.getElementById("trendingrecords");
+const bestsellingrecordsElement = document.getElementById("bestsellingrecords");
+const cartElement = document.getElementById("cartElement");
+
+let data = [];
+
 async function loadAlbums() {
     try {
         const response = await fetch("/Data/albums.json");
         data = await response.json();
-        //Csak akkor fussanak le ezek a scriptek amikor a trendingrecordselement megtalálható az oldalon, tehát csak az index oldalon fut le, ezáltal nem ad hibat masik oldalakon
+
+        // Csak az index oldalon fut le
         if (trendingrecordsElement) {
             trendingRecordsRender();
-            bestsellingRecordsRender();
-
         }
-        // ez a cartnal kell (ez nem index.html)
+        if (bestsellingrecordsElement) {
+            bestsellingRecordsRender();
+        }
+
+        // Csak a cart oldalon fut le
         if (cartElement) {
             renderCart();
         }
@@ -82,96 +107,102 @@ async function loadAlbums() {
 loadAlbums();
 
 
-
-//Trending recordok megjelenítése szokásos módszerrel. 
-
-//Ha a title vagy artist nev hosszabb mint a megadott karakter(25,35) akkor ...-ot rak a végére
+// Trending recordok megjelenítése
 function trendingRecordsRender() {
     data.forEach(element => {
-        let div = document.createElement("div")
-        div.classList = "col";
-        if (element.title == "Thriller" || element.title == "Flower In A Hurricane [From GTAVI: Original Score] - Single" || element.title == "Homework" || element.title == "Big Fish Theory") {
-            // console.log(element)
+        if (
+            element.title == "Thriller" ||
+            element.title == "Flower In A Hurricane [From GTAVI: Original Score] - Single" ||
+            element.title == "Homework" ||
+            element.title == "Big Fish Theory"
+        ) {
+            let div = document.createElement("div");
+            div.classList = "col";
             div.innerHTML = `
                 <div class="card rounded-0">
-                <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}}">
-                <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between gap-3">
-                        <div>
-                            <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
-                            <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                    <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.title}">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+                                <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                            </div>
+                            <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" onClick="AddToCart(${element.id})" type="button">
+                                <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+                            </button>
                         </div>
-                        <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
-                            <img src="Assets/Icons/add.png" alt="" width="20" height="20">
-                        </button>
                     </div>
                 </div>
-            </div>
-                `
-            trendingrecordsElement.appendChild(div)
+            `;
+            trendingrecordsElement.appendChild(div);
         }
     });
 }
 
-//bestselling recordok betoltese az elozo modszerrel
+// Bestselling recordok betoltese
 function bestsellingRecordsRender() {
     data.forEach(element => {
-        let div = document.createElement("div")
-        div.classList = "col";
-        if (element.title == "All Eyez On Me" || element.title == "1989" || element.title == "good kid, m.A.A.d city (Deluxe Version)" || element.title == "Binary - Single") {
-            // console.log(element)
+        if (
+            element.title == "All Eyez On Me" ||
+            element.title == "1989" ||
+            element.title == "good kid, m.A.A.d city (Deluxe Version)" ||
+            element.title == "Binary - Single"
+        ) {
+            let div = document.createElement("div");
+            div.classList = "col";
             div.innerHTML = `
                 <div class="card rounded-0">
-                <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}}">
-                <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between gap-3">
-                        <div>
-                            <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
-                            <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                    <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.title}">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+                                <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                            </div>
+                            <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" onClick="AddToCart(${element.id})" type="button">
+                                <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+                            </button>
                         </div>
-                        <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
-                            <img src="Assets/Icons/add.png" alt="" width="20" height="20">
-                        </button>
                     </div>
                 </div>
-            </div>
-                `
-            bestsellingrecordsElement.appendChild(div)
+            `;
+            bestsellingrecordsElement.appendChild(div);
         }
     });
 }
 
 
 
-
-
-
-
+// 4. SHOP OLDAL 
 
 const albumsElement = document.getElementById("albums");
-const searchAlbumElement = document.getElementById("searchAlbum");
 const genreMenu = document.getElementById("genreMenu");
 const sortMenu = document.getElementById("sortMenu");
-// csak a 
+
 if (albumsElement) {
     let selectedGenre = "all";
     let selectedSort = "";
 
-    // genrek betoltese 
+    // URL parameter kiolvasasa (?q=...), ha masik oldalrol kerestek ra
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuery = urlParams.get("q");
+    if (initialQuery && searchBar) {
+        searchBar.value = initialQuery;
+    }
+
+    // Genrek betoltese
     async function loadGenres() {
         try {
             const response = await fetch("/Data/albums.json");
             const albums = await response.json();
             const uniqueGenres = [];
 
-            //az uniqueGenresbe berakjuk azt ami nincs mar benne (IGY MINDENBOL CSAK EGHY VAN)
             albums.forEach(album => {
-
                 if (album.genre && !uniqueGenres.includes(album.genre)) {
                     uniqueGenres.push(album.genre);
                 }
             });
-            //letrehozunk egy gombot amit megformazunkxd, majd valuejat, es a nevet(ami megjelnik a wevboldalon) beallitjuk, majd hozzaadjuk a genre listahoz
+
             uniqueGenres.forEach(genre => {
                 const btn = document.createElement("button");
                 btn.className = "menu-item";
@@ -186,12 +217,9 @@ if (albumsElement) {
         }
     }
 
-    // szerverbol lehuzzuk az adatokat
-
-    //felepitjuk az url elemeit (q = kereses, genre = genre, sort = sort wowxd)
-    //utana szokasos modon rendereljuk csak most asynccel es try catchel
+    // Albumok lekerese es megjelenitese
     async function renderAlbums() {
-        const q = encodeURIComponent(searchAlbumElement ? searchAlbumElement.value : "");
+        const q = encodeURIComponent(searchBar ? searchBar.value.trim() : "");
         const genre = encodeURIComponent(selectedGenre);
         const sort = encodeURIComponent(selectedSort);
 
@@ -233,108 +261,69 @@ if (albumsElement) {
         }
     }
 
+    // Elo szures mikozben a shop oldalon gepelsz a felso keresobe
+    if (searchBar) {
+        searchBar.addEventListener("input", () => {
+            renderAlbums();
+        });
+    }
 
+    if (sortMenu) {
+        sortMenu.addEventListener("click", (e) => {
+            if (!e.target.classList.contains("menu-item")) return;
 
-    searchAlbumElement.addEventListener("input", () => {
-        renderAlbums()
+            selectedSort = e.target.value;
 
-    });
+            const label = document.querySelector('[data-bs-placeholder="sort by..."] .combobox-value');
+            if (label) {
+                label.textContent = e.target.textContent;
+            }
 
+            renderAlbums();
+        }, true);
+    }
 
+    if (genreMenu) {
+        genreMenu.addEventListener("click", (e) => {
+            if (!e.target.classList.contains("menu-item")) return;
 
-    sortMenu.addEventListener("click", (e) => {
-        // ignoralja a klikkeket ami nem egy gombon van
-        if (!e.target.classList.contains("menu-item")) {
-            return
-        }
+            selectedGenre = e.target.value;
 
-        // elmentjuk a kivalasztott sortot
-        selectedSort = e.target.value;
+            const label = document.querySelector('[data-bs-placeholder="genre"] .combobox-value');
+            if (label) {
+                label.textContent = e.target.textContent;
+            }
 
-        // a lathato kijelolt elem frissitese
-        const label = document.querySelector('[data-bs-placeholder="sort by..."] .combobox-value');
-        if (label) {
-            label.textContent = e.target.textContent;
-        }
-
-        renderAlbums();
-    }, true);
-
-    //a true kell a vegen valami bootstrap bullshit miatt
-
-    //  genre menu ugyanugy megcsinalva
-
-    genreMenu.addEventListener("click", (e) => {
-
-        if (!e.target.classList.contains("menu-item")) return;
-        selectedGenre = e.target.value;
-
-
-        const label = document.querySelector('[data-bs-placeholder="genre"] .combobox-value');
-        if (label) {
-            label.textContent = e.target.textContent;
-        }
-        renderAlbums();
-    }, true);
-
-
+            renderAlbums();
+        }, true);
+    }
 
     loadGenres();
     renderAlbums();
-
-
-
-    function AddToCart(productId) {
-
-        const exist = cart.find(a => a.id == productId);
-        const product = data.find(a => a.id == productId);
-        console.log(exist)
-        if (exist) {
-
-            exist.quantity += 1
-            localStorage.setItem("cart", JSON.stringify(cart))
-
-        }
-        else {
-
-            const productToCart = { id: productId, quantity: 1 };
-            cart = [...cart, productToCart];
-            localStorage.setItem("cart", JSON.stringify(cart))
-
-        }
-    }
-
-
-
-
 }
 
 
 
+// 5. CART OLDAL 
 
+function renderCart() {
+    if (!cartElement) return;
+    cartElement.innerHTML = "";
 
+    if (cart.length == 0) {
+        cartElement.innerHTML = `<div class="notfound text-center"><h1>your cart is empty, visit our <a href="shop">shop</a> </h1></div>`;
+        return;
+    }
 
+    cart.forEach(element => {
+        let fullElement = data.find(x => x.id == element.id);
+        if (!fullElement) return;
 
-
-//cart
-
-const cartElement = document.getElementById("cartElement")
-
-if (cartElement) {
-
-    function renderCart() {
-        cartElement.innerHTML = ""
-        cart.forEach(element => {
-            let fullElement = data.find(x => x.id == element.id)
-            console.log(element.id)
-            console.log(fullElement)
-            let div = document.createElement("div")
-            div.classList = "col";
-
-            // console.log(element)
-            div.innerHTML = `
-                <div class="card rounded-0">
-                <img src="${fullElement.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${fullElement.artworkUrl}}">
+        let div = document.createElement("div");
+        div.classList = "col";
+        div.innerHTML = `
+            <div class="card rounded-0">
+                <img src="${fullElement.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${fullElement.title}">
                 <div class="card-body">
                     <div class="d-flex align-items-center gap-3">
                         <div>
@@ -342,42 +331,27 @@ if (cartElement) {
                             <p class="card-text mb-0">${fullElement.artist.length > 35 ? fullElement.artist.slice(0, 35) + '...' : fullElement.artist}</p>
                         </div>
                         <div class="CARTQNRIGHT">
-                        <button class="btn btn-primary" onClick='changeQuantity(${element.id},-1)'>-</button>       
-                         ${element.quantity}   
-                        <button class="btn btn-primary" onClick='changeQuantity(${element.id},1)'>+</button>
+                            <button class="btn btn-primary" onClick="changeQuantity(${element.id}, -1)">-</button>       
+                            ${element.quantity}   
+                            <button class="btn btn-primary" onClick="changeQuantity(${element.id}, 1)">+</button>
                         </div>
                     </div>
                 </div>
             </div>
-                `
-            cartElement.appendChild(div)
+        `;
+        cartElement.appendChild(div);
+    });
+}
 
-        });
+function changeQuantity(id, add) {
+    const element = cart.find(a => a.id == id);
+    if (!element) return;
 
-
-
-    }
-
-    function changeQuantity(id, add) {
-    const product = data.find(a => a.id == id);
- 
-    const element = cart.find(a => a.id == id)
-    cart.find(a => a.id == id);
-
-   
     element.quantity += add;
-    if (element.quantity == 0) {
+    if (element.quantity <= 0) {
         cart = cart.filter(a => a.id != id);
     }
-    localStorage.setItem("cart",JSON.stringify(cart))
+
+    localStorage.setItem("cart", JSON.stringify(cart));
     renderCart();
 }
-
-
-
-
-
-}
-
-
-
