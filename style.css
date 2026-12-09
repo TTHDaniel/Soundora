@@ -589,21 +589,7 @@ body{
     letter-spacing: 4px;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 .footer {        /* itt kezdodik a footer css-je*/
-
     width: 100%;
     max-width: none;
     max-height: min(80vh, 32rem);
@@ -618,7 +604,6 @@ body{
     font-family: "Quantico", sans-serif !important;
     text-align: center;
     /* padding: 3rem 1.5rem; */
-    
 }
 
 .footer-social ul:first-of-type {
@@ -775,4 +760,8 @@ body{
 .CARTQNRIGHT{
     margin-left: auto; 
 margin-right: 0;
+}
+
+.contact-hr{
+    width: 300px;
 }
