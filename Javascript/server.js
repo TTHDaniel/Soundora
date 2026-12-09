@@ -120,6 +120,26 @@ const server = http.createServer((request, response) => {
 
 
 
+    if (request.method === "GET" && url.pathname.startsWith("/shop/")) {
+    const id = url.pathname.split("/")[2];
+    //megnezi van e ilyen album
+    const albumExists = albumsjson.some(album => album.id == id);
+
+    if (albumExists) {
+        fs.readFile(path.join(rootDir, "productpage.html"), (error, content) => {
+            if (error) {
+                response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+                response.end("Cannot find the productpage.html file.");
+                return;
+            }
+            response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+            response.end(content);
+        });
+        return;
+    }
+}
+
+
 
     if (request.method === "GET" && url.pathname === "/shop/search") {
 
