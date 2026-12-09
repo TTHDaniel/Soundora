@@ -27,6 +27,51 @@ body{
     color: aliceblue;
 }    
 
+
+.tracklist{
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    text-transform: uppercase;
+    font-size: normaL;
+    margin-top: -0.5rem;
+    text-indent: 1rem;
+    color: aliceblue;
+    margin-left: 2rem;
+    margin-top: 0.5rem;
+}
+
+.productDataList{
+    width: 90%;
+    margin: auto;
+}
+
+.price{
+    font-family: "Quantico", sans-serif;
+    text-indent: 1rem;
+}
+
+.product-artist{
+    font-family: "Quantico", sans-serif;
+    font-weight: 100;
+    color:rgb(216, 137, 106);
+}
+
+.card-holder-productpage{
+    margin: auto;
+    width: 80%;
+}
+
+.product-info {
+    padding: 10px;
+}
+
+.card-invisible{
+    background-color: transparent;
+    border: 1px red solid;
+    border-radius: none;
+}
+
 /* Bootstrap dropdown menu */
 .menu{
     background-color: #171717;
@@ -721,4 +766,8 @@ body{
     font-family: "Quantico", sans-serif;
     width: 1500px;
     margin-top: 100px;
+}
+.CARTQNRIGHT{
+    margin-left: auto; 
+margin-right: 0;
 }
