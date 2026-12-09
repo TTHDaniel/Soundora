@@ -35,18 +35,6 @@ body{
     font-family: "Quantico", sans-serif;
 }
 
-.footer-social ul:first-of-type {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-}
-
-.footer-pay-img{
-    height: 3rem;
-}
-
 .menu-item {
     background-color: #171717;
     border: none;
@@ -584,13 +572,20 @@ body{
     border-radius: 0;
     font-family: "Quantico", sans-serif !important;
     text-align: center;
-
-
-
-    
-    
     /* padding: 3rem 1.5rem; */
     
+}
+
+.footer-social ul:first-of-type {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+.footer-pay-img{
+    height: 3rem;
 }
 
 .footer-container {
@@ -653,6 +648,42 @@ body{
     color: rgba(255, 255, 255, 0.7);
 }
 
+.contact-ul{
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    width: 300px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1rem;
+    margin-left: 10px;
+    font-weight: 200;
+
+
+
+    text-shadow: 2px 4px 3px rgba(0,0,0,0.3);
+    text-transform: lowercase;
+
+    color: aliceblue;
+}
+
+.contact-ul a{
+    color:#af5030;
+    display: inline-block;
+    transition: 0.6s;
+}
+
+.contact-ul a:hover{
+    color: #8b4026;
+    transform: rotate(360deg);
+}
+
+.contact-p-holder{
+    margin: auto;
+    width: 70%;
+    padding: 1rem;
+    padding-bottom: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    font-family: "IBM Plex Mono", monospace;
+}
 
 
 
