@@ -37,6 +37,14 @@ function typeWriter() {
 }
 typeWriter();
 
+
+
+
+
+
+
+
+//cart definialasa publikusan
 let cart = []
 if (JSON.parse(localStorage.getItem("cart")) == null) {
     cart = []
@@ -63,7 +71,10 @@ async function loadAlbums() {
             bestsellingRecordsRender();
 
         }
-
+        // ez a cartnal kell (ez nem index.html)
+        if (cartElement) {
+            renderCart();
+        }
     } catch (error) {
         console.error("Failed to load albums:", error);
     }
@@ -298,28 +309,43 @@ if (albumsElement) {
 
 }
 
+
+
+
+
+
+
+
+//cart
+
 const cartElement = document.getElementById("cartElement")
 
 if (cartElement) {
 
     function renderCart() {
+        cartElement.innerHTML = ""
         cart.forEach(element => {
+            let fullElement = data.find(x => x.id == element.id)
+            console.log(element.id)
+            console.log(fullElement)
             let div = document.createElement("div")
             div.classList = "col";
 
             // console.log(element)
             div.innerHTML = `
                 <div class="card rounded-0">
-                <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}}">
+                <img src="${fullElement.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${fullElement.artworkUrl}}">
                 <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
                         <div>
-                            <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
-                            <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                            <h4 class="card-title">${fullElement.title.length > 25 ? fullElement.title.slice(0, 25) + '...' : fullElement.title}</h4>
+                            <p class="card-text mb-0">${fullElement.artist.length > 35 ? fullElement.artist.slice(0, 35) + '...' : fullElement.artist}</p>
                         </div>
-                        <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" type="button">
-                            <img src="Assets/Icons/add.png" alt="" width="20" height="20">
-                        </button>
+                        <div class="CARTQNRIGHT">
+                        <button class="btn btn-primary" onClick='changeQuantity(${element.id},-1)'>-</button>       
+                         ${element.quantity}   
+                        <button class="btn btn-primary" onClick='changeQuantity(${element.id},1)'>+</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -332,6 +358,20 @@ if (cartElement) {
 
     }
 
+    function changeQuantity(id, add) {
+    const product = data.find(a => a.id == id);
+ 
+    const element = cart.find(a => a.id == id)
+    cart.find(a => a.id == id);
+
+   
+    element.quantity += add;
+    if (element.quantity == 0) {
+        cart = cart.filter(a => a.id != id);
+    }
+    localStorage.setItem("cart",JSON.stringify(cart))
+    renderCart();
+}
 
 
 

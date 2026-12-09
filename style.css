@@ -736,3 +736,7 @@ body{
     width: 1500px;
     margin-top: 100px;
 }
+.CARTQNRIGHT{
+    margin-left: auto; 
+margin-right: 0;
+}
