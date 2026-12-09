@@ -716,8 +716,13 @@ body{
     transition: 0.6s;
 }
 
-.contact-ul a:hover{
-    color: #8b4026;
+.contact-ul li{
+    cursor: pointer;
+    transform-style: preserve-3d;
+}
+
+.contact-ul li:hover > a{
+    animation: spin 5s linear infinite;
     transform: rotate(360deg);
 }
 
