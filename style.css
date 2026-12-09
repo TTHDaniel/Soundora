@@ -27,6 +27,22 @@ body{
     color: aliceblue;
 }    
 
+.checkout-button {
+    background-color: #af5030;
+    border: 1px solid #af5030;
+    color: aliceblue;
+    font-family: "Quantico", sans-serif;
+    padding: 1rem;
+    transition: all 0.35s;
+}
+
+.checkout-button:hover {
+    background-color: rgba(0, 0, 0, 0.39);
+    font-family: "Quantico", sans-serif;
+    text-transform: lowercase;
+    border-color: #af5030;
+}
+
 
 .tracklist{
     font-family: "Chakra Petch", sans-serif;

@@ -364,7 +364,7 @@ function renderCart() {
                             <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},-1)">-</button>
                             ${element.quantity}
                             <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},1)">+</button>
-                            <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},-1)">Remove from cart</button>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},-${element.quantity})">Remove from cart</button>
 
                         </div>
 
@@ -452,4 +452,52 @@ function renderProductPage() {
             ? tracks.map(x => `<li>${x}</li>`).join("")
             : "<li>Tracklist unavailable</li>";
     }
+}
+
+// szalitassi dolgok szamolasa
+function calcTotal() {
+    let total = 0;
+
+    cart.forEach(cartItem => {
+        const product = data.find(p => p.id == cartItem.id);
+
+        if (product) {
+            total += product.price * cartItem.quantity;
+        }
+    });
+
+    return total;
+}
+
+function calcVat(subtotal, shipping) {
+    const tax = subtotal * 0.27 / 1.27;
+    const total = subtotal + shipping;
+
+    return {
+        subtotal: subtotal.toFixed(2),
+        shipping: shipping.toFixed(2),
+        tax: tax.toFixed(2),
+        total: total.toFixed(2)
+    };
+}
+
+//szalitasi szoveg beirasa
+
+function updateCartTotal() {
+    const subtotal = calcTotal();
+    const shipping = 0;
+
+    const result = calcVat(subtotal, shipping);
+
+    document.getElementById("subtotalText").textContent =
+        `${result.subtotal} €`;
+
+    document.getElementById("shippingText").textContent =
+        `${result.shipping} €`;
+
+    document.getElementById("taxText").textContent =
+        `${result.tax} €`;
+
+    document.getElementById("totalText").textContent =
+        `${result.total} €`;
 }

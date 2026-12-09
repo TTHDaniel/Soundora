@@ -106,6 +106,24 @@
 
     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
+    <!-- cookie modal -->
+    <dialog class="dialog dialog-slide-up" id="cookieModal" aria-labelledby="staticBackdropDialogLabel">
+        <div class="dialog-header">
+            <h1 class="dialog-title" id="cookieModalLabel">We use cookies</h1>
+        </div>
+        <div class="dialog-body">
+            <p>We use cookies to personalise content and ads, to provide social media features and to analyse our
+                traffic. We also share information about your use of our site with our social media, advertising and
+                analytics partners who may combine it with other information that you’ve provided to them or that
+                they’ve collected from your use of their services. You consent to our cookies if you continue to use our
+                website.</p>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn" data-bs-dismiss="dialog" onclick="setCookies()">OK</button>
+            <button type="button" class="btn" data-bs-dismiss="dialog">Decline</button>
+        </div>
+    </dialog>
+
     <footer class="footer" role="contentinfo">
         <div class="container footer-container">
             <h1 class="footer-title">soundora</h1>
