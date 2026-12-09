@@ -9,7 +9,6 @@ const phrases = [
     "search for your next adventure"
 ];
 
-
 let phraseIndex = 0;
 let charIndex = 0;
 let isDeleting = false;

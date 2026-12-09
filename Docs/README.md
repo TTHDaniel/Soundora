@@ -7,7 +7,7 @@ A school web development project. A webshop for buying vinyl records, called Sou
 
 #### Designing apps
  - [Trello](https://trello.com/b/acvxgckf/soundora-trello)
- - [Figma](xxx)
+ - [Figma](https://www.figma.com/design/IgyyP7OHQhBZcxPjTuNHfp/soundora-vinyl-shop?node-id=0-1&t=CFIluzDvDIZgYM7R-1)
  - Krita
 
 #### Assets
