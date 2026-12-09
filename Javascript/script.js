@@ -340,6 +340,7 @@ function AddToCart(productId) {
 
 
 //cart
+const clearcartElement = document.getElementById("clearcart")
 //cart renderelese a szokasos modon
 function renderCart() {
     if (!cartElement) return;
@@ -382,6 +383,13 @@ function renderCart() {
 
 
 
+}
+if (clearcartElement) {
+    clearcartElement.addEventListener("click",()=>{
+        cart = []
+        localStorage.setItem("cart",JSON.stringify(cart))
+        renderCart()
+    })
 }
 
 //a quantity valtoztatasa a cartban, ha 
