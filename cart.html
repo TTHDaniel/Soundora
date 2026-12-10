@@ -67,6 +67,85 @@
     <br><br><br><br>
 
 
+    <!-- shipping -->
+    <div class="section-header">
+        <h2 class="section-title">> shipping & address</h2>
+        <span class="divider-line" aria-hidden="true"></span>
+    </div>
+
+    <br>
+
+    <div class="row g-4 card-holder-productpage">
+        <!-- shipping metho d -->
+        <div class="col-12 md:col-4">
+            <div class="card rounded-0 p-4 product-card-backrougrnd h-100">
+                <div class="form-field d-flex" style="margin-bottom: -0.5rem;">
+                    <input onclick="updateShippingPrice(5.99); " class="radio" name="radios" type="radio"
+                        id="radioLabel" checked />
+                    <label for="radioLabel" class="radioLabel">standard shipping</label>
+                    <span class="total-text ms-auto">€5.99</span>
+                </div>
+                <small class="radio-small">5–7 business days</small>
+                <hr style="margin: 0rem; margin-bottom: .5rem;">
+                <div class="form-field d-flex" style="margin-bottom: -0.5rem;">
+                    <input onclick="updateShippingPrice(9.99); " class="radio" name="radios" type="radio"
+                        id="radioLabel2" />
+                    <label for="radioLabel2" class="radioLabel">expedited shipping</label>
+                    <span class="total-text ms-auto">€9.99</span>
+                </div>
+                <small class="radio-small">2–3 business days</small>
+                <hr style="margin: 0rem; margin-bottom: .5rem;">
+                <div class="form-field d-flex" style="margin-bottom: -0.5rem;">
+                    <input onclick="updateShippingPrice(14.99); " class="radio" name="radios" type="radio"
+                        id="radioLabel2" />
+                    <label for="radioLabel3" class="radioLabel">express shipping</label>
+                    <span class="total-text ms-auto">€14.99</span>
+                </div>
+                <small class="radio-small">1–2 business days</small>
+            </div>
+        </div>
+
+        <!-- adress -->
+        <div class="col-12 md:col-8">
+            <div class="card rounded-0 p-4 product-card-backrougrnd h-100">
+                <div class="mb-2">
+                    <label for="radioLabel3" class="radioLabel">full name *</label>
+                    <input required class="form-control formtextbar" placeholder="John Doe"/>
+                </div>
+
+                <div class="mb-2">
+                    <label for="radioLabel3" class="radioLabel">Address Line 1 *</label>
+                    <input required class="form-control formtextbar" placeholder="123 New Street"/>
+                </div>
+
+                <div class="mb-2">
+                    <label for="radioLabel3" class="radioLabel">Address Line 2</label>
+                    <input class="form-control formtextbar" placeholder="Apartment, suite, ect. (optional)"/>
+                </div>
+
+                <div class="grid grid-cols-12 g-3">
+                    <div class="g-col-4">
+                        <label for="radioLabel3" class="radioLabel">City *</label>
+                        <input required class="form-control formtextbar" placeholder="New York"/>
+                    </div>
+
+                    <div class="g-col-5">
+                        <label for="radioLabel3" class="radioLabel">State *</label>
+                        <input required class="form-control formtextbar" placeholder="New York"/>
+                    </div>
+
+                    <div class="g-col-3">
+                        <label for="radioLabel3" class="radioLabel">ZIP Code *</label>
+                        <input required class="form-control formtextbar" placeholder="10001"/>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <br>
+
     <!-- total -->
     <div class="section-header">
         <h2 class="section-title">> total</h2>
@@ -76,31 +155,30 @@
     <br>
 
     <div class="row row-cols-1 md:row-cols-2 g-4 card-holder-productpage">
-
         <!-- price breakdown -->
         <div class="col">
             <div class="card rounded-0 p-4 product-card-backrougrnd h-100">
 
                 <div class="d-flex justify-content-between mb-3">
-                    <span>Subtotal</span>
-                    <span id="subtotalText">0.00</span>
+                    <span class="total-text">subtotal</span>
+                    <span class="total-text" id="subtotalText">0.00</span>
                 </div>
 
                 <div class="d-flex justify-content-between mb-3">
-                    <span>Shipping</span>
-                    <span id="shippingText">0.00</span>
+                    <span class="total-text">shipping</span>
+                    <span class="total-text" id="shippingText">0.00</span>
                 </div>
 
                 <div class="d-flex justify-content-between mb-3">
-                    <span>Tax</span>
-                    <span id="taxText">0.00</span>
+                    <span class="total-text">tax</span>
+                    <span class="total-text" id="taxText">0.00</span>
                 </div>
 
                 <hr>
 
                 <div class="d-flex align-items-center justify-content-between mt-2">
-                    <h3 class="mb-0">Total</h3>
-                    <h2 class="mb-0" id="totalText">0.00</h2>
+                    <h3 class="mb-0 total-text-final">TOTAL</h3>
+                    <h2 class="mb-0 total-text" id="totalText">0.00</h2>
                 </div>
 
             </div>
@@ -134,7 +212,6 @@
                 </div>
             </div>
         </div>
-
     </div>
 
     <br><br>

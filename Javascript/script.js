@@ -94,6 +94,7 @@ async function loadAlbums() {
         // ez a cartnal kell (ez nem index.html)
         if (cartElement) {
             renderCart();
+            updateCartTotal();
         }
     } catch (error) {
         console.error("Failed to load albums:", error);
@@ -307,16 +308,21 @@ if (albumsElement) {
 //carthoz addolas, onclickel van meghivva a gombon annak az albumnak az idjevel, a termek id-jet adja hozza es a quantity-t amit itt hozunk letre( ha nem volt eddig akkor 1, ha mar volt akkor minen click eggyel noveli)
 function AddToCart(productId) {
     const exist = cart.find(a => a.id == productId);
-    const product = data.find(a => a.id == productId);
-    console.log(exist)
+
+    //product letre volt hozva feleslegesen szoval torolem -dani
+
     if (exist) {
-        exist.quantity += 1
-        localStorage.setItem("cart", JSON.stringify(cart))
+        exist.quantity += 1;
     }
     else {
-        const productToCart = { id: productId, quantity: 1 };
-        cart = [...cart, productToCart];
-        localStorage.setItem("cart", JSON.stringify(cart))
+        cart.push({ id: productId, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    if (cartElement) {
+        renderCart();
+        updateCartTotal();
     }
 }
 
@@ -361,10 +367,10 @@ function renderCart() {
                         </div>
 
                         <div class="CARTQNRIGHT ms-auto">
-                            <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},-1)">-</button>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); updateCartTotal(); changeQuantity(${element.id},-1)">-</button>
                             ${element.quantity}
-                            <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},1)">+</button>
-                            <button class="btn btn-primary" onclick="event.stopPropagation(); changeQuantity(${element.id},-${element.quantity})">Remove from cart</button>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); updateCartTotal(); changeQuantity(${element.id},1)">+</button>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); updateCartTotal(); changeQuantity(${element.id},-${element.quantity})">Remove from cart</button>
 
                         </div>
 
@@ -402,6 +408,7 @@ function changeQuantity(id, add) {
     }
     localStorage.setItem("cart", JSON.stringify(cart))
     renderCart();
+    updateCartTotal();
 }
 
 
@@ -455,6 +462,9 @@ function renderProductPage() {
 }
 
 // szalitassi dolgok szamolasa
+
+var shippingPrice = 5.99;
+
 function calcTotal() {
     let total = 0;
 
@@ -469,25 +479,79 @@ function calcTotal() {
     return total;
 }
 
-function calcVat(subtotal, shipping) {
+function calcVat(subtotal, shippingPrice) {
     const tax = subtotal * 0.27 / 1.27;
-    const total = subtotal + shipping;
+    const total = subtotal + shippingPrice;
 
     return {
         subtotal: subtotal.toFixed(2),
-        shipping: shipping.toFixed(2),
+        shipping: shippingPrice.toFixed(2),
         tax: tax.toFixed(2),
         total: total.toFixed(2)
     };
 }
 
+function updateShippingPrice(newValue) {
+    shippingPrice = newValue;
+}
+
 //szalitasi szoveg beirasa
 
-function updateCartTotal() {
-    const subtotal = calcTotal();
-    const shipping = 0;
 
-    const result = calcVat(subtotal, shipping);
+function AddToCart(productId) {
+    const exist = cart.find(a => a.id == productId);
+
+    if (exist) {
+        exist.quantity += 1;
+    } else {
+        cart.push({ id: productId, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    if (cartElement) {
+        renderCart();
+        updateCartTotal();
+    }
+}
+
+function changeQuantity(id, add) {
+    const element = cart.find(a => a.id == id);
+
+    if (!element) return;
+
+    element.quantity += add;
+
+    if (element.quantity <= 0) {
+        cart = cart.filter(a => a.id != id);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    renderCart();
+    updateCartTotal();
+}
+
+function calcTotal() {
+    let total = 0;
+
+    cart.forEach(cartItem => {
+        const product = data.find(p => p.id == cartItem.id);
+
+        if (product) {
+            total += product.price * cartItem.quantity;
+        }
+    });
+
+    return total;
+}
+
+function updateCartTotal() {
+    const subtotalElement = document.getElementById("subtotalText");
+    if (!subtotalElement) return;
+
+    const subtotal = calcTotal();
+    const result = calcVat(subtotal, shippingPrice);
 
     document.getElementById("subtotalText").textContent =
         `${result.subtotal} €`;
@@ -501,3 +565,5 @@ function updateCartTotal() {
     document.getElementById("totalText").textContent =
         `${result.total} €`;
 }
+
+
