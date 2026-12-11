@@ -532,20 +532,6 @@ function changeQuantity(id, add) {
     updateCartTotal();
 }
 
-function calcTotal() {
-    let total = 0;
-
-    cart.forEach(cartItem => {
-        const product = data.find(p => p.id == cartItem.id);
-
-        if (product) {
-            total += product.price * cartItem.quantity;
-        }
-    });
-
-    return total;
-}
-
 function updateCartTotal() {
     const subtotalElement = document.getElementById("subtotalText");
     if (!subtotalElement) return;
@@ -566,4 +552,27 @@ function updateCartTotal() {
         `${result.total} €`;
 }
 
+function saveDataForPayPal() {
+    const total = Number(calcVat(calcTotal(), shippingPrice).total);
 
+    localStorage.setItem("paypal_total", total.toString());
+
+    let paypalcart = cart.map(element => {
+        let fullElement = data.find(x => x.id == element.id);
+
+        if (!fullElement) {
+            console.error("Product not found:", element.id);
+            return null;
+        }
+
+        return {
+            ...fullElement,
+            quantity: element.quantity
+        };
+    });
+    console.log("PayPal cart:", paypalcart);
+
+    localStorage.setItem("paypalcart", JSON.stringify(paypalcart));
+
+    window.location.href = "/paypal/checkout"
+}
