@@ -386,9 +386,9 @@ function renderCart() {
 
 }
 if (clearcartElement) {
-    clearcartElement.addEventListener("click",()=>{
+    clearcartElement.addEventListener("click", () => {
         cart = []
-        localStorage.setItem("cart",JSON.stringify(cart))
+        localStorage.setItem("cart", JSON.stringify(cart))
         renderCart()
     })
 }
@@ -459,7 +459,60 @@ function renderProductPage() {
             ? tracks.map(x => `<li>${x}</li>`).join("")
             : "<li>Tracklist unavailable</li>";
     }
+    recommendationRender(album.genre,album.id)
+
 }
+
+
+function recommendationRender(genre,id) {
+    const recommendationElement = document.getElementById("recommendation")
+    let limit = 0;
+    data.forEach(element => {
+        if (limit == 6) {
+            return
+        }
+        let div = document.createElement("div")
+        div.classList = "col";
+        if (element.genre == genre && element.id != id) {
+            // console.log(element)
+            div.innerHTML = `
+                <div class="card rounded-0" onclick="fullAlbumDescriptionRedirect(${element.id})">
+                <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+                            <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                        </div>
+                        <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom"  onClick="event.stopPropagation(); AddToCart(${element.id})" type="button">
+                            <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+                        </button>
+                    </div>
+                </div>
+            </div>
+                `
+            recommendationElement.appendChild(div)
+            limit += 1;
+        }
+    });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // szalitassi dolgok szamolasa
 
