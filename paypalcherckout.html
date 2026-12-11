@@ -53,28 +53,23 @@
 		font-weight: 500;
 	}
 
-	.container {
-		width: 50%;
-		padding: 1rem;
-		min-width: 636px;
-		min-height: 456px;
-		margin: auto;
-		margin-top: 1%;
-		overflow: hidden;
-		border-radius: 5px 5px 5px 5px;
-		-webkit-box-shadow: 0px 5px 21px 0px rgba(128, 128, 128, 0.2);
-		-moz-box-shadow: 0px 5px 21px 0px rgba(128, 128, 128, 0.2);
-		box-shadow: 0px 5px 21px 0px rgba(128, 128, 128, 0.2);
-	}
+.container {
+    width: 50%;
+    padding: 1rem;
+    min-width: 636px;
+    margin: 1% auto 0;
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: 0px 5px 21px 0px rgba(128, 128, 128, 0.2);
+}
 
-	.left {
-		background-color: #1882ef;
-		width: 39%;
-		height: 30rem;
-		border-radius: 5px 0 0 5px;
-		float: left;
-		color: #ffffff;
-	}
+.left {
+    background-color: #1882ef;
+    width: 39%;
+	height: 30rem;
+    min-height: 30rem;
+    float: left;
+}
 
 	.info-box {
 		margin-top: 35px;
@@ -82,10 +77,8 @@
 		margin-right: 35px;
 	}
 
-	/* scroll eltüntetés */
-html::-webkit-scrollbar {display: none;} /* chrome safari edge */
-html {scrollbar-width: none;} /* firefox */
-html {-ms-overflow-style: none;} /* explorer */
+
+
 	.receipt {
 		font-weight: 300;
 		font-size: 15px;
@@ -132,13 +125,13 @@ html {-ms-overflow-style: none;} /* explorer */
 		border-bottom: none;
 	}
 
-	.right {
-		background-color: #fefefe;
-		width: 61%;
-		height: 100%;
-		float: left;
-		border-radius: 0 5px 5px 0;
-	}
+.right {
+    background-color: #fefefe;
+    width: 61%;
+    height: auto;
+    min-height: 30rem;
+    float: left;
+}
 
 	.content {
 		margin-top: 50px;
@@ -296,9 +289,6 @@ html {-ms-overflow-style: none;} /* explorer */
 		integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
 		crossorigin="anonymous"></script>
 </body>
-
-</html>
-
 <script>
 	const storedCart = localStorage.getItem("paypalcart");
 
@@ -353,3 +343,5 @@ html {-ms-overflow-style: none;} /* explorer */
 
 
 </script>
+</html>
+
