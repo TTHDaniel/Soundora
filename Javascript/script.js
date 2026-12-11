@@ -386,9 +386,9 @@ function renderCart() {
 
 }
 if (clearcartElement) {
-    clearcartElement.addEventListener("click",()=>{
+    clearcartElement.addEventListener("click", () => {
         cart = []
-        localStorage.setItem("cart",JSON.stringify(cart))
+        localStorage.setItem("cart", JSON.stringify(cart))
         renderCart()
     })
 }
@@ -419,6 +419,18 @@ function fullAlbumDescriptionRedirect(id) {
 }
 
 
+//a release date formattolasa hogy actgually olvashato leghyeny
+function formatReleaseDate(convertDate) {
+  const date = new Date(convertDate);
+// vissza adja a normalis olvashato datumot angol nyelven (en-us) a megadott parameterekkel
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC'
+  });
+}
+
 
 function renderProductPage() {
     const pathParts = window.location.pathname.split("/");
@@ -436,10 +448,11 @@ function renderProductPage() {
     //megkeressuk az adatoknak a helyeit a htmlben, majd kicsereljuk az albumnak az a adataira
     document.getElementById("productImage").src = album.artworkUrl;
     document.getElementById("artistText").textContent = album.artist.toUpperCase();
-    document.getElementById("titleText").textContent = `> ${album.title.toUpperCase()}`;
+    document.getElementById("titleText").textContent = `> ${album.title.toUpperCase().length > 30 ? album.title.toUpperCase().slice(0, 30) + '...' : album.title.toUpperCase()}`;
+    document.getElementById("fullTitle").textContent = album.title;
     document.getElementById("textDescription").textContent = album.description || "description unavailable...";
     document.getElementById("textTrackCount").textContent = album.trackCount || "unavailable";
-    document.getElementById("textDate").textContent = album.releaseDate || "unavailable";
+    document.getElementById("textDate").textContent = formatReleaseDate(album.releaseDate) || "unavailable";
     document.getElementById("textGenre").textContent = album.genre || "unavailable";
     document.getElementById("textRecordLabel").textContent = album.recordLabel || "unavailable";
     document.getElementById("textRating").textContent = album.rating || "unavailable";
@@ -459,7 +472,60 @@ function renderProductPage() {
             ? tracks.map(x => `<li>${x}</li>`).join("")
             : "<li>Tracklist unavailable</li>";
     }
+    recommendationRender(album.genre,album.id)
+
 }
+
+
+function recommendationRender(genre,id) {
+    const recommendationElement = document.getElementById("recommendation")
+    let limit = 0;
+    data.forEach(element => {
+        if (limit == 6) {
+            return
+        }
+        let div = document.createElement("div")
+        div.classList = "col";
+        if (element.genre == genre && element.id != id) {
+            // console.log(element)
+            div.innerHTML = `
+                <div class="card rounded-0" onclick="fullAlbumDescriptionRedirect(${element.id})">
+                <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+                            <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                        </div>
+                        <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom"  onClick="event.stopPropagation(); AddToCart(${element.id})" type="button">
+                            <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+                        </button>
+                    </div>
+                </div>
+            </div>
+                `
+            recommendationElement.appendChild(div)
+            limit += 1;
+        }
+    });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // szalitassi dolgok szamolasa
 
