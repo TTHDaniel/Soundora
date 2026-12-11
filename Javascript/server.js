@@ -89,6 +89,19 @@ const server = http.createServer((request, response) => {
             response.end(content);
         });
         return;
+
+    }
+        if (request.method === "GET" && url.pathname === "/paypal/checkout") {
+        fs.readFile(path.join(rootDir, "paypalcherckout.html"), (error, content) => {
+            if (error) {
+                response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+                response.end("Cannot find the paypalcherckout.html file.");
+                return;
+            }
+            response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+            response.end(content);
+        });
+        return;
     }
 
 
