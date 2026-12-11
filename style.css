@@ -49,6 +49,12 @@ body{
 .price{
     font-family: "Quantico", sans-serif;
     text-indent: 1rem;
+    color: aliceblue;
+}
+
+.priceSection{
+    float: right;
+    margin: auto;
 }
 
 .product-artist{
