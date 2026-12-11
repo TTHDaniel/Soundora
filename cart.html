@@ -80,7 +80,7 @@
         <div class="col-12 md:col-4">
             <div class="card rounded-0 p-4 product-card-backrougrnd h-100">
                 <div class="form-field d-flex" style="margin-bottom: -0.5rem;">
-                    <input onclick="updateShippingPrice(5.99); " class="radio" name="radios" type="radio"
+                    <input onclick="updateShippingPrice(5.99); updateCartTotal(); " class="radio" name="radios" type="radio"
                         id="radioLabel" checked />
                     <label for="radioLabel" class="radioLabel">standard shipping</label>
                     <span class="total-text ms-auto">€5.99</span>
@@ -88,7 +88,7 @@
                 <small class="radio-small">5–7 business days</small>
                 <hr style="margin: 0rem; margin-bottom: .5rem;">
                 <div class="form-field d-flex" style="margin-bottom: -0.5rem;">
-                    <input onclick="updateShippingPrice(9.99); " class="radio" name="radios" type="radio"
+                    <input onclick="updateShippingPrice(9.99); updateCartTotal(); " class="radio" name="radios" type="radio"
                         id="radioLabel2" />
                     <label for="radioLabel2" class="radioLabel">expedited shipping</label>
                     <span class="total-text ms-auto">€9.99</span>
@@ -96,7 +96,7 @@
                 <small class="radio-small">2–3 business days</small>
                 <hr style="margin: 0rem; margin-bottom: .5rem;">
                 <div class="form-field d-flex" style="margin-bottom: -0.5rem;">
-                    <input onclick="updateShippingPrice(14.99); " class="radio" name="radios" type="radio"
+                    <input onclick="updateShippingPrice(14.99); updateCartTotal(); " class="radio" name="radios" type="radio"
                         id="radioLabel2" />
                     <label for="radioLabel3" class="radioLabel">express shipping</label>
                     <span class="total-text ms-auto">€14.99</span>
