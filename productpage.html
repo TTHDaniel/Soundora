@@ -59,17 +59,17 @@
     <!-- product section -->
     <div class="row row-cols-1 md:row-cols-2 g-4 card-holder-productpage">
         <div class="col">
-            <div class="card rounded-0 p-6 product-card-backrougrnd">
+            <div class="card rounded-0 p-6" style="background-color:#181818; border-color:#535151;">
                 <img id="productImage" src="" class="rounded-0 p-5" alt="Album Cover">
             </div>
         </div>
         <div class="col">
-            <div class="card rounded-0">
-                <div class="card-body product-card-backrougrnd">
+            <div class="card rounded-0" style="background-color:#181818; border-color:#535151;">
+                <div class="card-body">
                     <div class="align-items-center justify-content-between gap-3">
                         <div>
                             <h5 class="product-artist" id="artistText">Loading...</h5>
-                            <h2 class="section-title" style="text-indent: 2rem;" id="titleText">&gt; ...</h2>
+                            <h2 class="section-title" style="text-indent: 2rem; color:aliceblue;" id="titleText">&gt; ...</h2>
                             <hr>
 
                             <p class="card-text mb-0" id="textDescription">description unavailable...</p>
@@ -119,14 +119,14 @@
 
                             <br>
 
-                            <table>
-                                <tr>
-                                    <th>
-                                        <div class="priceSection">
+                            <table class="w-100">
+                                <tr class="row justify-content-evenly">
+                                    <th class="col-8 ">
+                                        <div>
                                             <h2 id="priceText" class="price">- EUR</h2>
                                         </div>
                                     </th>
-                                    <th>
+                                    <th class="col-4 d-flex justify-content-end">
                                         <button
                                             id="productAddToCartBtn"
                                             class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom"
