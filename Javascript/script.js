@@ -94,13 +94,13 @@ async function loadAlbums() {
         // ez a cartnal kell (ez nem index.html)
         if (cartElement) {
             renderCart();
+            updateCartTotal();
         }
     } catch (error) {
         console.error("Failed to load albums:", error);
     }
 }
 loadAlbums();
-
 
 
 //Trending recordok megjelenítése szokásos módszerrel. 
@@ -160,13 +160,6 @@ function bestsellingRecordsRender() {
         }
     });
 }
-
-
-
-
-
-
-
 
 const albumsElement = document.getElementById("albums");
 const genreMenu = document.getElementById("genreMenu");
@@ -314,30 +307,24 @@ if (albumsElement) {
 
 //carthoz addolas, onclickel van meghivva a gombon annak az albumnak az idjevel, a termek id-jet adja hozza es a quantity-t amit itt hozunk letre( ha nem volt eddig akkor 1, ha mar volt akkor minen click eggyel noveli)
 function AddToCart(productId) {
-
     const exist = cart.find(a => a.id == productId);
-    const product = data.find(a => a.id == productId);
-    console.log(exist)
+
+    //product letre volt hozva feleslegesen szoval torolem -dani
+
     if (exist) {
-
-        exist.quantity += 1
-        localStorage.setItem("cart", JSON.stringify(cart))
-
+        exist.quantity += 1;
     }
     else {
+        cart.push({ id: productId, quantity: 1 });
+    }
 
-        const productToCart = { id: productId, quantity: 1 };
-        cart = [...cart, productToCart];
-        localStorage.setItem("cart", JSON.stringify(cart))
+    localStorage.setItem("cart", JSON.stringify(cart));
 
+    if (cartElement) {
+        renderCart();
+        updateCartTotal();
     }
 }
-
-
-
-
-
-
 
 //cart
 const clearcartElement = document.getElementById("clearcart")
@@ -361,21 +348,35 @@ function renderCart() {
         // console.log(element)
         div.innerHTML = `
             <div class="card rounded-0" onclick="fullAlbumDescriptionRedirect(${element.id})">
-            <img src="${fullElement.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${fullElement.artworkUrl}">
-            <div class="card-body">
-                <div class="d-flex align-items-center gap-3">
-                    <div>
-                        <h4 class="card-title">${fullElement.title.length > 20 ? fullElement.title.slice(0, 20) + '...' : fullElement.title}</h4>
-                        <p class="card-text mb-0">${fullElement.artist.length > 35 ? fullElement.artist.slice(0, 35) + '...' : fullElement.artist}</p>
-                    </div>
-                    <div class="CARTQNRIGHT">
-                    <button class="btn btn-primary" onClick='event.stopPropagation(); changeQuantity(${element.id},-1)'>-</button>       
-                     ${element.quantity}   
-                    <button class="btn btn-primary" onClick='event.stopPropagation(); changeQuantity(${element.id},1)'>+</button>
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+
+                        <img src="${fullElement.artworkUrl}"
+                            class="cart-cardimg rounded-0"
+                            alt="${fullElement.title}">
+
+
+                        <div>
+                            <h4 class="card-title">
+                                ${fullElement.title.length > 20 ? fullElement.title.slice(0, 20) + '...' : fullElement.title}
+                            </h4>
+
+                            <p class="card-text mb-0">
+                                ${fullElement.artist.length > 35 ? fullElement.artist.slice(0, 35) + '...' : fullElement.artist}
+                            </p>
+                        </div>
+
+                        <div class="CARTQNRIGHT ms-auto">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); updateCartTotal(); changeQuantity(${element.id},-1)">-</button>
+                            ${element.quantity}
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); updateCartTotal(); changeQuantity(${element.id},1)">+</button>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); updateCartTotal(); changeQuantity(${element.id},-${element.quantity})">Remove from cart</button>
+
+                        </div>
+
                     </div>
                 </div>
             </div>
-        </div>
             `
         cartElement.appendChild(div)
 
@@ -385,9 +386,9 @@ function renderCart() {
 
 }
 if (clearcartElement) {
-    clearcartElement.addEventListener("click",()=>{
+    clearcartElement.addEventListener("click", () => {
         cart = []
-        localStorage.setItem("cart",JSON.stringify(cart))
+        localStorage.setItem("cart", JSON.stringify(cart))
         renderCart()
     })
 }
@@ -407,6 +408,7 @@ function changeQuantity(id, add) {
     }
     localStorage.setItem("cart", JSON.stringify(cart))
     renderCart();
+    updateCartTotal();
 }
 
 
@@ -416,6 +418,18 @@ function fullAlbumDescriptionRedirect(id) {
 
 }
 
+
+//a release date formattolasa hogy actgually olvashato leghyeny
+function formatReleaseDate(convertDate) {
+  const date = new Date(convertDate);
+// vissza adja a normalis olvashato datumot angol nyelven (en-us) a megadott parameterekkel
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC'
+  });
+}
 
 
 function renderProductPage() {
@@ -434,10 +448,11 @@ function renderProductPage() {
     //megkeressuk az adatoknak a helyeit a htmlben, majd kicsereljuk az albumnak az a adataira
     document.getElementById("productImage").src = album.artworkUrl;
     document.getElementById("artistText").textContent = album.artist.toUpperCase();
-    document.getElementById("titleText").textContent = `> ${album.title.toUpperCase()}`;
+    document.getElementById("titleText").textContent = `> ${album.title.toUpperCase().length > 30 ? album.title.toUpperCase().slice(0, 30) + '...' : album.title.toUpperCase()}`;
+    document.getElementById("fullTitle").textContent = album.title;
     document.getElementById("textDescription").textContent = album.description || "description unavailable...";
     document.getElementById("textTrackCount").textContent = album.trackCount || "unavailable";
-    document.getElementById("textDate").textContent = album.releaseDate || "unavailable";
+    document.getElementById("textDate").textContent = formatReleaseDate(album.releaseDate) || "unavailable";
     document.getElementById("textGenre").textContent = album.genre || "unavailable";
     document.getElementById("textRecordLabel").textContent = album.recordLabel || "unavailable";
     document.getElementById("textRating").textContent = album.rating || "unavailable";
@@ -457,4 +472,173 @@ function renderProductPage() {
             ? tracks.map(x => `<li>${x}</li>`).join("")
             : "<li>Tracklist unavailable</li>";
     }
+    recommendationRender(album.genre,album.id)
+
+}
+
+
+function recommendationRender(genre,id) {
+    const recommendationElement = document.getElementById("recommendation")
+    let limit = 0;
+    data.forEach(element => {
+        if (limit == 6) {
+            return
+        }
+        let div = document.createElement("div")
+        div.classList = "col";
+        if (element.genre == genre && element.id != id) {
+            // console.log(element)
+            div.innerHTML = `
+                <div class="card rounded-0" onclick="fullAlbumDescriptionRedirect(${element.id})">
+                <img src="${element.artworkUrl}" class="card-img-top rounded-0 p-5" alt="${element.artworkUrl}">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <h4 class="card-title">${element.title.length > 25 ? element.title.slice(0, 25) + '...' : element.title}</h4>
+                            <p class="card-text mb-0">${element.artist.length > 35 ? element.artist.slice(0, 35) + '...' : element.artist}</p>
+                        </div>
+                        <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom"  onClick="event.stopPropagation(); AddToCart(${element.id})" type="button">
+                            <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+                        </button>
+                    </div>
+                </div>
+            </div>
+                `
+            recommendationElement.appendChild(div)
+            limit += 1;
+        }
+    });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// szalitassi dolgok szamolasa
+
+var shippingPrice = 5.99;
+
+function calcTotal() {
+    let total = 0;
+
+    cart.forEach(cartItem => {
+        const product = data.find(p => p.id == cartItem.id);
+
+        if (product) {
+            total += product.price * cartItem.quantity;
+        }
+    });
+
+    return total;
+}
+
+function calcVat(subtotal, shippingPrice) {
+    const tax = subtotal * 0.27 / 1.27;
+    const total = subtotal + shippingPrice;
+
+    return {
+        subtotal: subtotal.toFixed(2),
+        shipping: shippingPrice.toFixed(2),
+        tax: tax.toFixed(2),
+        total: total.toFixed(2)
+    };
+}
+
+function updateShippingPrice(newValue) {
+    shippingPrice = newValue;
+}
+
+//szalitasi szoveg beirasa
+
+
+function AddToCart(productId) {
+    const exist = cart.find(a => a.id == productId);
+
+    if (exist) {
+        exist.quantity += 1;
+    } else {
+        cart.push({ id: productId, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    if (cartElement) {
+        renderCart();
+        updateCartTotal();
+    }
+}
+
+function changeQuantity(id, add) {
+    const element = cart.find(a => a.id == id);
+
+    if (!element) return;
+
+    element.quantity += add;
+
+    if (element.quantity <= 0) {
+        cart = cart.filter(a => a.id != id);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    renderCart();
+    updateCartTotal();
+}
+
+function updateCartTotal() {
+    const subtotalElement = document.getElementById("subtotalText");
+    if (!subtotalElement) return;
+
+    const subtotal = calcTotal();
+    const result = calcVat(subtotal, shippingPrice);
+
+    document.getElementById("subtotalText").textContent =
+        `${result.subtotal} €`;
+
+    document.getElementById("shippingText").textContent =
+        `${result.shipping} €`;
+
+    document.getElementById("taxText").textContent =
+        `${result.tax} €`;
+
+    document.getElementById("totalText").textContent =
+        `${result.total} €`;
+}
+
+function saveDataForPayPal() {
+    const total = Number(calcVat(calcTotal(), shippingPrice).total);
+
+    localStorage.setItem("paypal_total", total.toString());
+
+    let paypalcart = cart.map(element => {
+        let fullElement = data.find(x => x.id == element.id);
+
+        if (!fullElement) {
+            console.error("Product not found:", element.id);
+            return null;
+        }
+
+        return {
+            ...fullElement,
+            quantity: element.quantity
+        };
+    });
+    console.log("PayPal cart:", paypalcart);
+
+    localStorage.setItem("paypalcart", JSON.stringify(paypalcart));
+
+    window.location.href = "/paypal/checkout"
 }
