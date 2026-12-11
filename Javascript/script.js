@@ -419,6 +419,18 @@ function fullAlbumDescriptionRedirect(id) {
 }
 
 
+//a release date formattolasa hogy actgually olvashato leghyeny
+function formatReleaseDate(convertDate) {
+  const date = new Date(convertDate);
+// vissza adja a normalis olvashato datumot angol nyelven (en-us) a megadott parameterekkel
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC'
+  });
+}
+
 
 function renderProductPage() {
     const pathParts = window.location.pathname.split("/");
@@ -439,7 +451,7 @@ function renderProductPage() {
     document.getElementById("titleText").textContent = `> ${album.title.toUpperCase()}`;
     document.getElementById("textDescription").textContent = album.description || "description unavailable...";
     document.getElementById("textTrackCount").textContent = album.trackCount || "unavailable";
-    document.getElementById("textDate").textContent = album.releaseDate || "unavailable";
+    document.getElementById("textDate").textContent = formatReleaseDate(album.releaseDate) || "unavailable";
     document.getElementById("textGenre").textContent = album.genre || "unavailable";
     document.getElementById("textRecordLabel").textContent = album.recordLabel || "unavailable";
     document.getElementById("textRating").textContent = album.rating || "unavailable";
