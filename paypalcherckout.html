@@ -1,185 +1,236 @@
 <html>
+
 <head>
 	<title>Paypal checkout</title>
 	<link rel="stylesheet" type="text/css" href="css/styles.css">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,500,700,900' rel='stylesheet' type='text/css'>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.3.2/css/simple-line-icons.css">
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,500,700,900' rel='stylesheet'
+		type='text/css'>
+	<link rel="stylesheet"
+		href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.3.2/css/simple-line-icons.css">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 </head>
 
-<style>body {
-	background-color: #f6f9f8;
-	font-family: 'Roboto', sans-serif;
-}
+<style>
+	#exampleDialogFullscreen {
+    border: none;
+    background-color: rgba(255, 255, 255, 0.473);
 
-a {
-	color: #0e7aea;
-	text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
+	body {
+		background-color: #f6f9f8;
+		font-family: 'Roboto', sans-serif;
+	}
 
-h6 {
-	color: #9aa3ab;
-	font-weight: 300;
-	line-height: 15px;
-}
+	a {
+		color: #0e7aea;
+		text-decoration: none;
+	}
 
-h5 {
-	color: #99a1aa;
-	font-weight: 300;
-}
+	h6 {
+		color: #9aa3ab;
+		font-weight: 300;
+		line-height: 15px;
+	}
 
-h4 {
-	font-weight: 300;
-	font-size: 13px;
-	color: #97a2ad
-}
+	h5 {
+		color: #99a1aa;
+		font-weight: 300;
+	}
 
-h3, li {
-	color: #58636a;
-	font-weight: 500;
-}
+	h4 {
+		font-weight: 300;
+		font-size: 13px;
+		color: #97a2ad
+	}
 
-.container {
-	width: 50%;
-	height: 40%;
-	min-width: 636px;
-	min-height: 456px;
-	margin: auto;
-	margin-top: 10%;
-	overflow: hidden;
-	border-radius: 5px 5px 5px 5px;
-	-webkit-box-shadow: 0px 5px 21px 0px rgba(128,128,128,0.2);
-	-moz-box-shadow: 0px 5px 21px 0px rgba(128,128,128,0.2);
-	box-shadow: 0px 5px 21px 0px rgba(128,128,128,0.2);
-}
+	h3,
+	li {
+		color: #58636a;
+		font-weight: 500;
+	}
 
-.left {
-	background-color: #1882ef;
-	width: 39%;
-	height: 457px;
-	border-radius: 5px 0 0 5px;
-	float: left;
-	color: #ffffff;
-}
+	.container {
+		width: 50%;
+		padding: 1rem;
+		min-width: 636px;
+		min-height: 456px;
+		margin: auto;
+		margin-top: 1%;
+		overflow: hidden;
+		border-radius: 5px 5px 5px 5px;
+		-webkit-box-shadow: 0px 5px 21px 0px rgba(128, 128, 128, 0.2);
+		-moz-box-shadow: 0px 5px 21px 0px rgba(128, 128, 128, 0.2);
+		box-shadow: 0px 5px 21px 0px rgba(128, 128, 128, 0.2);
+	}
 
-.info-box {
-	margin-top: 35px;
-	margin-left: 35px;
-	margin-right: 35px;
-}
+	.left {
+		background-color: #1882ef;
+		width: 39%;
+		height: 30rem;
+		border-radius: 5px 0 0 5px;
+		float: left;
+		color: #ffffff;
+	}
 
-.receipt {
-	font-weight: 300;
-	font-size: 15px;
-	line-height: 26px;
-	padding-top: 10px;
-  padding-bottom: 15px;
-	border-bottom: 1px solid #3895f4;
-	height: 15%;
-}
+	.info-box {
+		margin-top: 35px;
+		margin-left: 35px;
+		margin-right: 35px;
+	}
 
-.receipt > span {
-	font-weight: 500;
-	font-size: 21px;
-}
+	/* scroll eltüntetés */
+html::-webkit-scrollbar {display: none;} /* chrome safari edge */
+html {scrollbar-width: none;} /* firefox */
+html {-ms-overflow-style: none;} /* explorer */
+	.receipt {
+		font-weight: 300;
+		font-size: 15px;
+		line-height: 26px;
+		padding-top: 10px;
+		padding-bottom: 15px;
+		border-bottom: 1px solid #3895f4;
+		height: 15%;
+	}
 
-.entry {
-	border-bottom: 1px solid #3895f4;
-	height: 15%;
-	overflow: hidden;
-	padding-top: 15px;
-}
+	.receipt>span {
+		font-weight: 500;
+		font-size: 21px;
+	}
 
-.entry > p {
-	font-weight: 300;
-	font-size: 13px;
-	line-height: 26px;
-	margin-top: 0px !important;
-	float: left;
-}
+	.entry {
+		border-bottom: 1px solid #3895f4;
+		height: 15%;
+		overflow: hidden;
+		padding-top: 15px;
+	}
 
-.entry > i {
-	margin-top: 4px;
-	margin-right: 13px;
-	float: left;
-	color: #b4d8fc;
-}
+	.entry>p {
+		font-weight: 300;
+		font-size: 13px;
+		line-height: 26px;
+		margin-top: 0px !important;
+		float: left;
+	}
 
-span {
-	font-weight: 500;
-	font-size: 16px;
-}
+	.entry>i {
+		margin-top: 4px;
+		margin-right: 13px;
+		float: left;
+		color: #b4d8fc;
+	}
 
-.entry:last-child {
-	border-bottom: none;
-}
+	span {
+		font-weight: 500;
+		font-size: 16px;
+	}
 
-.right {
-	background-color: #fefefe;
-	width: 61%;
-	height: 100%;
-	float: left;
-	border-radius: 0 5px 5px 0;
-}
+	.entry:last-child {
+		border-bottom: none;
+	}
 
-.content {
-	margin-top: 50px;
-	margin-left: 40px;
-	margin-right: 40px;
-}
+	.right {
+		background-color: #fefefe;
+		width: 61%;
+		height: 100%;
+		float: left;
+		border-radius: 0 5px 5px 0;
+	}
 
-.header {
-	overflow: hidden;
-	border-bottom: 1px solid #d7e2e7;
-	height: 50px;
-}
+	.content {
+		margin-top: 50px;
+		margin-left: 40px;
+		margin-right: 40px;
+	}
 
-.header > img {
-	width: 100px;
-	float: left;
-}
+	.header {
+		overflow: hidden;
+		border-bottom: 1px solid #d7e2e7;
+		height: 50px;
+	}
 
-.header > h4 {
-	text-align: right;
-	margin-top: 10px;
-}
+	.header>img {
+		width: 100px;
+		float: left;
+	}
 
-.main {
-	margin-top: 35px;
-}
+	.header>h4 {
+		text-align: right;
+		margin-top: 10px;
+	}
 
-.message {
-	margin-top: 40px;
-}
+	.main {
+		margin-top: 35px;
+	}
 
-.message > p {
-	font-weight: 300;
-	font-size: 15px;
-	color: #7a838d;
-	line-height: 30px;
-}
+	.message {
+		margin-top: 40px;
+	}
 
-.message > h6 {
-	margin-top: 10px;
-}
+	.message>p {
+		font-weight: 300;
+		font-size: 15px;
+		color: #7a838d;
+		line-height: 30px;
+	}
 
-.footer {
-	overflow: hidden;
-	border-top: 1px solid #d7e2e7;
-	margin-top: 40px;
-	padding-top: 30px;
-}
+	.message>h6 {
+		margin-top: 10px;
+	}
 
-.footer > a {
-	font-size: 13px;
-	font-weight: 500;
-	float: left;
-}
+	.footer {
+		overflow: hidden;
+		border-top: 1px solid #d7e2e7;
+		margin-top: 40px;
+		padding-top: 30px;
+	}
 
-.footer > h6 {
-	color: #7a838d;
-	text-align: right;
-	margin-top: 0px !important;
-}</style>
+	.footer>a {
+		font-size: 13px;
+		font-weight: 500;
+		float: left;
+	}
+
+	.footer>h6 {
+		color: #7a838d;
+		text-align: right;
+		margin-top: 0px !important;
+	}
+
+	.spinner.loading {
+		padding: 50px;
+		position: relative;
+		text-align: center;
+	}
+
+	.spinner.loading:before {
+		content: "";
+		height: 30px;
+		width: 30px;
+		margin: -15px auto auto -15px;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		border-width: 8px;
+		border-style: solid;
+		border-color: #2180c0 #ccc #ccc;
+		border-radius: 100%;
+		animation: rotation .7s infinite linear;
+	}
+
+	@keyframes rotation {
+		from {
+			transform: rotate(0deg);
+		}
+
+		to {
+			transform: rotate(359deg);
+		}
+	}
+</style>
 
 <body>
 	<div class="container">
@@ -213,13 +264,14 @@ span {
 					<h4 id="fullDateText">Please Wait...</h4>
 				</div>
 				<div class="main">
-					<h3>Order confirmation</h3>
 				</div>
 				<div class="message">
-					<p>Thank you for shopping with Soundora!</br><span style="font-size: small;">Your order has been successfully placed. Below is a summary of your purchase.</span></p>
-					
+					<h3>Order confirmation</h3>
+					<p>Thank you for shopping with Soundora!</br><span style="font-size: small;">Your order has been
+							successfully placed. Below is a summary of your purchase.</span></p>
+
 					<ul id="productlist">
-						
+
 					</ul>
 					<h3 id="totalTextDetailerd">Total: Please Wait...</h3>
 
@@ -232,8 +284,20 @@ span {
 			</div>
 		</div>
 	</div>
+
+
+
+	<dialog class="dialog dialog-fullscreen" id="exampleDialogFullscreen" aria-labelledby="exampleDialogFullscreenLabel"
+		style="border: none; background-color: rgba(255, 255, 255, 0.473);">
+		<div class="spinner loading"></div>
+	</dialog>
+
+	<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+		crossorigin="anonymous"></script>
 </body>
-</html>+
+
+</html>
 
 <script>
 	const storedCart = localStorage.getItem("paypalcart");
@@ -243,7 +307,7 @@ span {
 			const paypalcart = JSON.parse(storedCart);
 
 			paypalcart.forEach(element => {
-				document.getElementById("productlist").innerHTML += `<li>${element.price * element.quantity}€ --- ${element.title} x${element.quantity}</li>`;
+				document.getElementById("productlist").innerHTML += `<li>${element.title} <span style="font-size: smaller" >x${element.quantity}</span> - <span style="font-size: normal">${element.price * element.quantity}€</span></li>`;
 			});
 		} catch (error) {
 			console.error("Invalid cart JSON:", storedCart, error);
@@ -254,21 +318,38 @@ span {
 
 
 
-    const total = localStorage.getItem("paypal_total");
-    const now = new Date();
-    const shortDate = now.toLocaleDateString("en-IE", {month: "short",day: "numeric"});
+	const total = localStorage.getItem("paypal_total");
+	const now = new Date();
+	const shortDate = now.toLocaleDateString("en-IE", { month: "short", day: "numeric" });
 
-    const fullDate = now.toLocaleString("en-IE", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-    });
+	const fullDate = now.toLocaleString("en-IE", {
+		month: "short",
+		day: "numeric",
+		year: "numeric",
+		hour: "2-digit",
+		minute: "2-digit"
+	});
 
-    document.getElementById("totalText").textContent = total + " €";
-    document.getElementById("totalTextDetailerd").textContent = "Total: " + total + " €";
-    document.getElementById("dateText").textContent = shortDate;
-    document.getElementById("fullDateText").textContent = fullDate;
-	
+
+	setTimeout(() => {
+		dialog.close();
+	}, 500);
+	setTimeout(() => {
+		document.getElementById("totalText").textContent = total + " €";
+		document.getElementById("totalTextDetailerd").textContent = "Total: " + total + " €";
+	}, 900);
+
+
+	setTimeout(() => {
+		document.getElementById("dateText").textContent = shortDate;
+		document.getElementById("fullDateText").textContent = fullDate;
+	}, 1100);
+
+	const dialog = document.getElementById('exampleDialogFullscreen');
+
+	dialog.showModal();
+
+
+
+
 </script>
