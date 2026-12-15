@@ -286,20 +286,21 @@ body{
     transform: scale(1.1);
 }
 
-.navbarSearch{
-    width: 50rem;
-    margin-left: 8rem;
+.navbarSearch {
+    width: 100%;
+    margin-left: 0;
     background-color: rgb(36, 39, 44);
     border-radius: 0;
     font-family: "Quantico", sans-serif;
     border-color: #5c4e49;
     animation: search-arrive 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     color: rgba(240, 248, 255, 0.658);
-}    
+}
 
-.navbarSearch:focus,.navbarSearch:active {
-    width: 50rem;
-    margin-left: 8rem;
+.navbarSearch:focus,
+.navbarSearch:active {
+    width: 100%;
+    margin-left: 0;
     background-color: rgb(36, 39, 44);
     outline: none !important;
     box-shadow: none;
@@ -307,7 +308,28 @@ body{
     border-radius: 0;
     font-family: "Quantico", sans-serif;
     border-color: #af5030;
-}  
+}
+@media (min-width: 768px) { /*reszponzivitas fix telo nezetben */
+    .navbarSearch,
+    .navbarSearch:focus,
+    .navbarSearch:active {
+        width: 50rem;
+        max-width: 100%;
+        margin-left: 8rem;
+    }
+}
+
+.navbar .cart-item {  /*reszponzivitas fix telo nezetben */
+    margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+    .navbar .cart-item {
+        margin-top: 0;
+        margin-left: auto;
+        margin-right: 1rem;
+    }
+}
 
 .formtextbar{
     background-color: rgb(36, 39, 44);
@@ -812,8 +834,34 @@ body{
     font-family: "IBM Plex Mono", monospace;
 }
 
+@media (max-width: 767.98px) {
+    .title-holder {
+        margin-left: 4rem !important;
+        margin-right: 1rem;
+    }
 
+    .title {
+        font-size: clamp(2.5rem, 14vw, 5rem);
+        margin-right: 0;
+    }
 
+    .subtitle {
+        font-size: 1.1rem;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .title-about {
+        width: fit-content;
+        max-width: calc(100% - 2rem);
+        margin-left: 1rem;
+        margin-top: 2rem;
+        font-size: clamp(1.8rem, 9vw, 3rem);
+        white-space: nowrap;
+        padding: 0 2rem 0 1rem;
+    }
+}
 
 
 
