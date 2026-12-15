@@ -239,7 +239,7 @@ if (albumsElement) {
                             </div>
                             <h4 class="card-text mb-0">${element.price} eur</h4>
                             <button class="btn rounded-0 d-flex align-items-center justify-content-center cartbuttom" onClick="event.stopPropagation(); AddToCart(${element.id})" type="button">
-                                <img src="Assets/Icons/add.png" alt="" width="20" height="20">
+                                <img src="/Assets/Icons/add.png" alt="" width="20" height="20">
                             </button>
                         </div>
                     </div>
