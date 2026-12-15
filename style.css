@@ -863,7 +863,32 @@ body{
     }
 }
 
+@media (max-width: 767.98px) {
+    .cart-row {
+        flex-wrap: wrap;
+    }
 
+    .cart-cardimg {
+        width: 6rem;
+    }
+
+    .cart-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .CARTQNRIGHT {
+        flex-basis: 100%;
+        margin-left: 0 !important;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .CARTQNRIGHT .btn {
+        white-space: nowrap;
+    }
+}
 
 
 

@@ -349,14 +349,13 @@ function renderCart() {
         div.innerHTML = `
             <div class="card rounded-0" onclick="fullAlbumDescriptionRedirect(${element.id})">
                 <div class="card-body">
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3 cart-row">
 
                         <img src="${fullElement.artworkUrl}"
                             class="cart-cardimg rounded-0"
                             alt="${fullElement.title}">
 
-
-                        <div>
+                        <div class="cart-info">
                             <h4 class="card-title">
                                 ${fullElement.title.length > 20 ? fullElement.title.slice(0, 20) + '...' : fullElement.title}
                             </h4>
@@ -364,6 +363,11 @@ function renderCart() {
                             <p class="card-text mb-0">
                                 ${fullElement.artist.length > 35 ? fullElement.artist.slice(0, 35) + '...' : fullElement.artist}
                             </p>
+
+                            <br>
+                            <h4 class="card-title" style="text-indent: 2rem;">
+                                ${(data.find(x => x.id == element.id).price * element.quantity).toFixed(2)} €
+                            </h4>
                         </div>
 
                         <div class="CARTQNRIGHT ms-auto">
@@ -371,7 +375,6 @@ function renderCart() {
                             ${element.quantity}
                             <button class="btn btn-primary" onclick="event.stopPropagation(); updateCartTotal(); changeQuantity(${element.id},1)">+</button>
                             <button class="btn btn-primary" onclick="event.stopPropagation(); updateCartTotal(); changeQuantity(${element.id},-${element.quantity})">Remove from cart</button>
-
                         </div>
 
                     </div>
