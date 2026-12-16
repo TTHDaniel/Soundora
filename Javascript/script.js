@@ -451,7 +451,7 @@ function renderProductPage() {
     //megkeressuk az adatoknak a helyeit a htmlben, majd kicsereljuk az albumnak az a adataira
     document.getElementById("productImage").src = album.artworkUrl;
     document.getElementById("artistText").textContent = album.artist.toUpperCase();
-    document.getElementById("titleText").textContent = `> ${album.title.toUpperCase().length > 30 ? album.title.toUpperCase().slice(0, 30) + '...' : album.title.toUpperCase()}`;
+    document.getElementById("titleText").textContent = `> ${album.title.toUpperCase().length > 15 ? album.title.toUpperCase().slice(0, 15) + '...' : album.title.toUpperCase()}`;
     document.getElementById("fullTitle").textContent = album.title;
     document.getElementById("textDescription").textContent = album.description || "description unavailable...";
     document.getElementById("textTrackCount").textContent = album.trackCount || "unavailable";
